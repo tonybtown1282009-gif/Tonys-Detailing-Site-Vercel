@@ -27,6 +27,7 @@ from flask import (
 
 import site_content
 import areas
+import knowledge
 
 try:
     from dotenv import load_dotenv
@@ -970,7 +971,6 @@ PAGES = (
     ("/boat-detailing", "boat-detailing.html"),
     ("/gallery", "gallery.html"),
     ("/reviews", "reviews.html"),
-    ("/faq", "faq.html"),
 ) + tuple((f"/{slug}", f"{slug}.html") for slug in AREA_PAGES)
 
 # Templated (v3) pages: (canonical URL, template, extra context).
@@ -991,6 +991,10 @@ TEMPLATE_PAGES = (
     ("/privacy", "privacy.html", {}),
 ) + (
     ("/service-area", "service_area.html", {}),
+    ("/faq", "faq_page.html", {}),
+    ("/guides", "guides.html", {}),
+) + tuple(
+    (f"/guides/{g['slug']}", "guide.html", {"guide": g["slug"]}) for g in knowledge.GUIDES
 ) + tuple(
     (f"/{co['slug']}", "county.html", {"county": key})
     for key, co in areas.COUNTIES.items()
@@ -1006,7 +1010,7 @@ LANDING_PAGES = tuple(
 
 # Old .html files the templates replaced; their URLs still redirect.
 LEGACY_HTML = {"/index.html": "/", "/about.html": "/about",
-               "/ceramic-coating.html": "/ceramic-coating"}
+               "/ceramic-coating.html": "/ceramic-coating", "/faq.html": "/faq"}
 
 PUBLIC_PAGES = tuple(url for url, _, _ in TEMPLATE_PAGES) + tuple(url for url, _ in PAGES)
 
@@ -1091,6 +1095,28 @@ def icon(name, cls="ic"):
     )
 
 
+def price_points():
+    """Formatted starting prices used in FAQs, guides and llms.txt."""
+    bp = BASE_PRICES
+    return {
+        "interior": _money(bp["Interior Detail"]["Sedan"]),
+        "interior_suv": _money(bp["Interior Detail"]["SUV/Crossover"]),
+        "interior_truck": _money(bp["Interior Detail"]["Large SUV/Truck"]),
+        "full": _money(bp["Full Detail"]["Sedan"]),
+        "full_suv": _money(bp["Full Detail"]["SUV/Crossover"]),
+        "full_truck": _money(bp["Full Detail"]["Large SUV/Truck"]),
+        "wash": _money(bp["Wash n' Wax"]["Sedan"]),
+        "ceramic": _money(bp["Ceramic Coating (3-Year)"]["Sedan"]),
+        "ceramic5": _money(bp["Ceramic Coating (Elite 5-Year)"]["Sedan"]),
+        "monthly": _money(bp["Monthly Maintenance Visit"]["Sedan"]),
+        "biweekly": _money(bp["Biweekly Maintenance Visit"]["Sedan"]),
+        "headlight": _money(ADDON_PRICES["Headlight Restoration"]),
+        "pet_hair": _money(UPCHARGE_PRICES["Pet Hair"]),
+        "staining": _money(UPCHARGE_PRICES["Heavy Staining"]),
+        "smoke": _money(UPCHARGE_PRICES["Smoke/Odor"]),
+    }
+
+
 def starts_at(svc):
     """'$120' style starting price for a service dict, or '' when quoted."""
     if svc.get("price_key"):
@@ -1123,6 +1149,8 @@ def _site_context():
         "CALL_TIMES": CALL_TIMES,
         "SITE_URL": SITE_URL,
         "A": areas,
+        "K": knowledge,
+        "P": price_points(),
         "AREA_PAGES": AREA_PAGES,
         "MAINTENANCE_SCOPE_NOTE": MAINTENANCE_SCOPE_NOTE,
         "year": datetime.now().year,
@@ -1191,6 +1219,13 @@ def robots_txt():
     else:
         body = "User-agent: *\nDisallow: /\n"
     return body, 200, {"Content-Type": "text/plain; charset=utf-8"}
+
+
+@app.route("/review")
+@app.route("/reviews/write")
+def write_review():
+    """Short link for customers: opens the Google 'write a review' box."""
+    return redirect(site_content.GOOGLE_WRITE_REVIEW_URL, code=302)
 
 
 @app.route("/llms.txt")
@@ -1263,6 +1298,17 @@ def llms_txt():
         f"- Reviews: {SITE_URL}/reviews",
         f"- FAQ: {SITE_URL}/faq",
         f"- About: {SITE_URL}/about",
+        "",
+        "## Guides",
+    ] + [f"- {g['title']}: {SITE_URL}/guides/{g['slug']}" for g in knowledge.GUIDES] + [
+        "",
+        "## Frequently asked questions",
+    ]
+    for name, qs in knowledge.faq_groups(price_points()):
+        lines += ["", f"### {name}"]
+        for q, ans in qs:
+            lines += [f"Q: {q}", f"A: {ans}"]
+    lines += [
         "",
     ]
     return "\n".join(lines), 200, {"Content-Type": "text/plain; charset=utf-8"}

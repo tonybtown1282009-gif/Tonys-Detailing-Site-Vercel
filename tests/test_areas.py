@@ -109,3 +109,28 @@ def test_homepage_schema_lists_towns_and_offers(client):
 def test_no_page_claims_cash_only(client):
     for url in ["/faq", "/contact", "/"]:
         assert "cash only" not in client.get(url).data.decode().lower()
+
+
+def test_review_short_link_opens_google_write_review(client):
+    res = client.get("/review")
+    assert res.status_code == 302
+    assert res.headers["Location"].startswith("https://search.google.com/local/writereview?placeid=")
+
+
+@pytest.mark.parametrize("url", ["/faq", "/guides"] + [f"/guides/{g['slug']}" for g in __import__("knowledge").GUIDES])
+def test_faq_and_guides_render_without_unfilled_prices(client, url):
+    html = client.get(url).data.decode()
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S)
+    assert not re.search(r"\{[a-z_0-9]+\}", body), url
+    for b in _ld_blocks(html):
+        assert b["@type"]
+
+
+def test_faq_page_has_many_questions(client):
+    faq = next(b for b in _ld_blocks(client.get("/faq").data.decode()) if b["@type"] == "FAQPage")
+    assert len(faq["mainEntity"]) >= 30
+
+
+def test_old_faq_html_redirects(client):
+    res = client.get("/faq.html")
+    assert res.status_code == 301 and res.headers["Location"].endswith("/faq")

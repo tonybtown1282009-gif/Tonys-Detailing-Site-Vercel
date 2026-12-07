@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% set groups = K.faq_groups(P) %}
+{% block title %}FAQ — Car Detailing Questions Answered | Tony's Detailing{% endblock %}
+{% block description %}Answers about car detailing prices, interior cleaning, pet hair, odors, ceramic coating, undercoating, winter service and our service area in Northeast Ohio.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for name, qs in groups %}{% set outer = loop %}{% for q, a in qs %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson }}}}{% if not (outer.last and loop.last) %},{% endif %}{% endfor %}{% endfor %}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow">Frequently Asked Questions</span>
+    <h1>Frequently Asked Questions</h1>
+    <p class="lede">Straight answers about pricing, what's included, interior cleaning, ceramic coating, undercoating and where we work. Don't see your question? Call or text {{ c.PHONE_DISPLAY }}.</p>
+    <div class="chips" style="margin-top:22px">
+      {% for name, qs in groups %}<a href="#{{ name|lower|replace(' & ', '-')|replace(', ', '-')|replace(' ', '-') }}">{{ name }}</a>{% endfor %}
+      <a href="/guides">Car-care guides</a>
+    </div>
+  </div>
+</section>
+{% for name, qs in groups %}
+<section class="sec{% if loop.index is even %} sec-alt{% endif %}" id="{{ name|lower|replace(' & ', '-')|replace(', ', '-')|replace(' ', '-') }}">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">{{ loop.index }} of {{ groups|length }}</span><h2>{{ name }}</h2></div></div>
+    <div class="faq">
+      {% for q, a in qs %}<details{% if loop.first and loop.index0 == 0 and name == groups[0][0] %} open{% endif %}><summary>{{ q }} {{ icon('chevron-down') }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Keep Reading</span><h2>Car-Care Guides</h2></div><a href="/guides" class="link-arrow">All guides {{ icon('arrow-right') }}</a></div>
+    <div class="chips">{% for g in K.GUIDES %}<a href="/guides/{{ g.slug }}">{{ g.title }}</a>{% endfor %}</div>
+  </div>
+</section>
+{{ m.quote_section() }}
+{% endblock %}
+{% block scripts %}<script src="/static/quote.js?v=3" defer></script>{% endblock %}

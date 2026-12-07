@@ -12,7 +12,9 @@ To change a service description, edit it here and push.
 PHONE_DISPLAY = "(216) 903-4783"
 PHONE_TEL = "+12169034783"
 EMAIL = "tonysdetailing.net@gmail.com"
-GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Tony%27s+Detailing+Chardon+OH"
+GOOGLE_REVIEWS_URL = "https://maps.google.com/?cid=18202185887215970205"
+GOOGLE_PLACE_ID = "ChIJ5wSuS8Fzq4ERneciB6Anm_w"
+GOOGLE_WRITE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ5wSuS8Fzq4ERneciB6Anm_w"
 
 # Social profiles. Leave a value empty to hide its icon — never link a
 # placeholder. Send Claude the real URLs to fill these in.

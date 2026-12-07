@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% block title %}Car-Care Guides for Northeast Ohio Drivers | Tony's Detailing{% endblock %}
+{% block description %}Practical car-care guides from a Chardon detailer: detailing prices, road salt, ceramic coating vs wax, undercoating, how often to detail, and interior cleaning.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{% for g in K.GUIDES %}{"@type":"ListItem","position":{{ loop.index }},"url":"{{ SITE_URL }}/guides/{{ g.slug }}","name":{{ g.title|tojson }}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow">Guides</span>
+    <h1>Car-Care Guides</h1>
+    <p class="lede">Straight answers from a working detailer in Chardon, Ohio — what things cost, what's worth it, and how to keep your car looking new through Northeast Ohio winters.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="two" style="gap:24px">
+      {% for g in K.GUIDES %}
+      <a class="card" href="/guides/{{ g.slug }}" style="display:block;color:inherit;text-decoration:none">
+        <h2 style="font-size:21px">{{ g.title }}</h2>
+        <p style="color:var(--fg-2);margin-top:10px">{{ g.desc }}</p>
+        <span class="link-arrow" style="margin-top:14px;display:inline-flex">Read the guide {{ icon('arrow-right') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ m.quote_section() }}
+{% endblock %}
+{% block scripts %}<script src="/static/quote.js?v=3" defer></script>{% endblock %}

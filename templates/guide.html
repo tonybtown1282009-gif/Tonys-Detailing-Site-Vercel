@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% set g = K.GUIDE_BY_SLUG[guide] %}
+{% block title %}{{ g.title }} | Tony's Detailing{% endblock %}
+{% block description %}{{ g.desc }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ g.title|tojson }},"description":{{ g.desc|tojson }},
+ "datePublished":"{{ K.GUIDE_DATE }}","dateModified":"{{ K.GUIDE_DATE }}","mainEntityOfPage":"{{ SITE_URL }}/guides/{{ g.slug }}",
+ "image":"{{ SITE_URL }}/assets/og-card.jpg",
+ "author":{"@type":"Organization","name":"Tony's Detailing","url":"{{ SITE_URL }}/"},
+ "publisher":{"@type":"Organization","name":"Tony's Detailing","logo":{"@type":"ImageObject","url":"{{ SITE_URL }}/assets/logo.png"}},
+ "about":{"@type":"Thing","name":"Car detailing"},"spatialCoverage":"Northeast Ohio"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in g.faqs %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a.format(**P)|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"Guides","item":"{{ SITE_URL }}/guides"},
+ {"@type":"ListItem","position":3,"name":{{ g.title|tojson }},"item":"{{ SITE_URL }}/guides/{{ g.slug }}"}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow"><a href="/guides" style="color:inherit">Guides</a> &middot; Northeast Ohio</span>
+    <h1>{{ g.title }}</h1>
+    <p class="lede">{{ g.intro }}</p>
+    <p style="color:var(--fg-2);font-size:14px;margin-top:14px">By Tony's Detailing, Chardon, Ohio</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap" style="max-width:820px">
+    <div class="prose">
+      {% for h, paras in g.sections %}
+      <h2 style="margin-top:{{ '0' if loop.first else '40px' }}">{{ h }}</h2>
+      {% for para in paras %}<p style="margin-top:14px">{{ para.format(**P) }}</p>{% endfor %}
+      {% endfor %}
+    </div>
+    <div class="card" style="margin-top:40px">
+      <h3>Need it done for you?</h3>
+      <p style="color:var(--fg-2);margin-top:8px">Tony's Detailing serves Geauga, Lake and eastern Cuyahoga County from Chardon. Get a free quote in about two minutes, or call or text {{ c.PHONE_DISPLAY }}.</p>
+      <div class="chips" style="margin-top:16px">{% for href, label in g.links %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+<section class="sec sec-alt">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head"><div><span class="eyebrow">Quick Answers</span><h2>Common Questions</h2></div><a href="/faq" class="link-arrow">All FAQs {{ icon('arrow-right') }}</a></div>
+    <div class="faq">
+      {% for q, a in g.faqs %}<details><summary>{{ q }} {{ icon('chevron-down') }}</summary><p>{{ a.format(**P) }}</p></details>{% endfor %}
+    </div>
+    <div class="chips" style="margin-top:28px">{% for o in K.GUIDES if o.slug != g.slug %}<a href="/guides/{{ o.slug }}">{{ o.title }}</a>{% endfor %}</div>
+  </div>
+</section>
+{{ m.quote_section() }}
+{% endblock %}
+{% block scripts %}<script src="/static/quote.js?v=3" defer></script>{% endblock %}
