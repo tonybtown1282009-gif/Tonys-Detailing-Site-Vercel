@@ -13,7 +13,7 @@
 <section class="phero has-img">
   {{ m.img(svc.image, 900, '', '100vw', [520, 900], eager=True) }}
   <div class="wrap">
-    <span class="eyebrow">Mobile Service &middot; Northeast Ohio</span>
+    <span class="eyebrow">{% if svc.eyebrow %}{{ svc.eyebrow }}{% else %}Mobile Service &middot; Northeast Ohio{% endif %}</span>
     <h1>{{ svc.name }}</h1>
     <p class="lede">{{ svc.intro }}</p>
     <div class="price-chip">{% if starts_at(svc) %}Starts at <b>{{ starts_at(svc) }}</b>{% if svc.price_key %} by vehicle size{% else %} per set{% endif %}{% else %}<b>Quoted after inspection</b>{% endif %}</div>
