@@ -40,7 +40,7 @@
     <span class="eyebrow"><a href="/{{ co.slug }}" style="color:inherit">{{ co.name }}</a> &middot; {{ t.kind|title|replace(' And ', ' & ') }}</span>
     <h1>Car Detailing in {{ short }}, Ohio</h1>
     <p class="lede">{{ t.blurb }}</p>
-    <div class="price-chip">{% if tr == 'standard' %}About {{ mi|round|int }} miles from Chardon &middot; <b>No travel fee</b>{% else %}About {{ mi|round|int }} miles from Chardon &middot; <b>Extended area</b>{% endif %}</div>
+    <div class="price-chip">~{{ mi|round|int }} mi from Chardon <b>{% if tr == 'standard' %}No travel fee{% else %}Extended area{% endif %}</b></div>
     <div class="hero-actions">
       <a href="#quote" class="btn btn-primary btn-lg" data-quote="">Get a Free Quote {{ icon('arrow-right') }}</a>
       <a href="tel:{{ c.PHONE_TEL }}" class="btn btn-ghost btn-lg">{{ icon('phone') }} {{ c.PHONE_DISPLAY }}</a>
