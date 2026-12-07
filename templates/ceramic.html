@@ -1,7 +1,20 @@
 {% extends "base.html" %}
 {% import '_macros.html' as m with context %}
-{% block title %}Ceramic Coating in Chardon & Northeast Ohio | Tony's Detailing{% endblock %}
-{% block description %}Mobile ceramic coating with full decontamination and polish prep. 3-Year and Elite 5-Year packages, priced by vehicle size. Request ceramic coating information.{% endblock %}
+{% block title %}Ceramic Coating in Chardon, OH — 3 & 5-Year Paint Protection | Tony's Detailing{% endblock %}
+{% block description %}Ceramic coating in Chardon, Chagrin Falls, Gates Mills and Northeast Ohio. 3-Year and Elite 5-Year packages with full decon and polish prep, done at your home. From $799.99.{% endblock %}
+{% set ck = ['ceramic_cost','ceramic_vs_wax','ceramic_winter','ceramic_care','ceramic_correction'] %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Ceramic Coating","serviceType":"Ceramic Coating",
+ "description":"3-Year and Elite 5-Year ceramic coating packages with full decontamination and polish prep, applied at your home.",
+ "areaServed":["Chardon, OH","Chagrin Falls, OH","Gates Mills, OH","Hunting Valley, OH","Pepper Pike, OH","Moreland Hills, OH","Bentleyville, OH","Geauga County, OH","Lake County, OH"],
+ "offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":{{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }},"highPrice":{{ BASE_PRICES['Ceramic Coating (Elite 5-Year)']['Large SUV/Truck']|tojson }}},
+ "provider":{"@type":"AutoWash","@id":"{{ SITE_URL }}/#business","name":"Tony's Detailing","telephone":"+12169034783"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for key in ck %}{% set q = c.FAQ[key] %}{"@type":"Question","name":{{ q[0]|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ q[1]|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endblock %}
 {% block content %}
 {% set p3 = BASE_PRICES['Ceramic Coating (3-Year)'] %}{% set p5 = BASE_PRICES['Ceramic Coating (Elite 5-Year)'] %}
 {% set prep = ['Exterior hand wash and foam bath','Bug splatter removal','Clay bar service — micro-contaminant removal from paint','Wheels and rims deep cleaned','Isopropyl alcohol wipe down (coating prep)','Single-stage paint enhancement polish'] %}
@@ -9,7 +22,7 @@
   {{ m.img('svc-ceramic', 900, '', '100vw', [520, 900], eager=True) }}
   <div class="wrap">
     <span class="eyebrow">Flagship Service &middot; Long-Term Paint Protection</span>
-    <h1>Ceramic Coating</h1>
+    <h1>Ceramic Coating in Chardon &amp; Northeast Ohio</h1>
     <p class="lede">Two durability tiers, each priced by vehicle size, with full decontamination and polish prep on every one — about six hours, done right at your home.</p>
     <div class="price-chip">Starts at <b>{{ money(p3['Sedan']) }}</b></div>
     <div class="hero-actions">
@@ -88,6 +101,13 @@
         <li>{{ icon('circle-alert') }}<span><b style="color:#fff">Strong acidic cleaners.</b> Aggressive wheel and paint chemicals break the coating down early.</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Good To Know</span><h2>Ceramic Coating Questions</h2><p>We coat vehicles at your home across Chardon, Chagrin Falls, Gates Mills, Hunting Valley, Pepper Pike, Moreland Hills, Bentleyville and the rest of Geauga &amp; Lake County. Driving through Ohio winters? Pair your coating with <a href="/undercoating" style="color:var(--blue);font-weight:600">Fluid Film undercoating</a> to protect the underbody too.</p></div></div>
+    {{ m.faqs(ck) }}
   </div>
 </section>
 

@@ -74,6 +74,40 @@ FAQ = {
         "won't fully release with standard interior treatment. We tell you up front, "
         "on arrival, what's realistic.",
     ),
+    "ceramic_cost": (
+        "How much does ceramic coating cost?",
+        "Our 3-Year package starts at $799.99 for a sedan and the Elite 5-Year "
+        "starts at $1,099.99. SUVs and trucks are priced by size. Every package "
+        "includes a full wash, clay bar decontamination and a polish before the "
+        "coating goes on.",
+    ),
+    "ceramic_vs_wax": (
+        "Ceramic coating vs. wax — what's the difference?",
+        "Wax sits on top of the paint and wears off in weeks to a few months. A "
+        "ceramic coating bonds to the clear coat and lasts years, with stronger "
+        "water beading, easier washing and better resistance to road grime, bird "
+        "droppings and UV.",
+    ),
+    "ceramic_winter": (
+        "Is ceramic coating worth it with Ohio winters?",
+        "Yes — road salt, slush and grime release from a coated finish much more "
+        "easily, so winter washes are faster and the clear coat stays protected. "
+        "A coating protects your paint, not the underbody; pair it with Fluid Film "
+        "undercoating to protect the frame and brake lines from salt.",
+    ),
+    "undercoat_what": (
+        "What is Fluid Film undercoating?",
+        "Fluid Film is a lanolin-based coating sprayed on the underbody, frame, "
+        "brake and fuel lines, and inside seams. It stays soft instead of drying "
+        "hard, so it creeps into gaps and keeps salt and moisture off the metal "
+        "without trapping rust underneath the way hard rubberized coatings can.",
+    ),
+    "undercoat_when": (
+        "When should I get undercoating, and how often?",
+        "Before the salt trucks come out is ideal, and once a year after that. "
+        "It can still be applied mid-winter — we wash the underbody first. "
+        "Undercoating slows new corrosion; it does not repair existing rust damage.",
+    ),
     "ceramic_care": (
         "How do I care for a ceramic coating?",
         "Hand wash or touchless wash only. Automatic and tunnel washes can scratch "
@@ -222,7 +256,7 @@ SERVICES = [
         "image_alt": "Clear headlight after restoration",
         "short": "Foggy, yellowed headlights restored to clear — standalone or as "
                  "an add-on.",
-        "title": "Headlight Restoration — Clear Lenses, Flat Rate",
+        "title": "Headlight Restoration in Chardon & Northeast Ohio — Flat Rate",
         "meta": "Foggy, yellowed headlights restored to clear. Flat rate per set, "
                 "standalone or added to any detail. Mobile service in NE Ohio.",
         "intro": "Foggy, yellowed headlights restored to clear — improving "
@@ -237,6 +271,33 @@ SERVICES = [
         "addons": [],
         "faqs": ["duration", "utilities"],
     },
+    {
+        "slug": "undercoating",
+        "name": "Fluid Film Undercoating",
+        "price_key": None,
+        "image": "svc-wash",
+        "image_alt": "Vehicle being washed before service",
+        "eyebrow": "Shop Service · Chardon & Northeast Ohio",
+        "short": "Fluid Film rust protection for your underbody, frame and brake "
+                 "lines — applied on a lift at our shop.",
+        "title": "Fluid Film Undercoating & Rust Protection in Chardon, OH",
+        "meta": "Fluid Film undercoating in Chardon and Northeast Ohio. Protect your "
+                "frame, brake lines and underbody from road salt. Done on a lift, "
+                "priced by vehicle size.",
+        "intro": "Ohio road salt eats frames, brake lines and rocker panels. Fluid "
+                 "Film undercoating puts a protective barrier on the whole underbody "
+                 "so salt and moisture can't sit on bare metal.",
+        "included": [
+            "Underbody rinse before application",
+            "Fluid Film on frame, floor pans and suspension",
+            "Brake and fuel lines, inner seams and rockers",
+            "Done on a drive-on lift for full coverage",
+        ],
+        "note": "Shop drop-off service — applied on a lift. Best before salt "
+                "season and once a year after that.",
+        "addons": [],
+        "faqs": ["undercoat_what", "undercoat_when", "payment"],
+    },
 ]
 
 SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
@@ -245,6 +306,7 @@ SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
 GRID_ORDER = [
     "ceramic-coating", "full-detail", "interior-detailing",
     "wash-n-wax", "paint-correction", "headlight-restoration",
+    "undercoating",
 ]
 
 # Homepage services: four filled boxes (Tony's one-liners), then three

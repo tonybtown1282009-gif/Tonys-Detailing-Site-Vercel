@@ -600,6 +600,7 @@ QUOTE_SERVICES = (
     "Ceramic Coating",
     "Full Detail",
     "Headlight Restoration",
+    "Undercoating",
 )
 QUOTE_SERVICE_SLUGS = {
     "interior-detailing": "Full Interior Detail",
@@ -608,6 +609,7 @@ QUOTE_SERVICE_SLUGS = {
     "ceramic-coating": "Ceramic Coating",
     "full-detail": "Full Detail",
     "headlight-restoration": "Headlight Restoration",
+    "undercoating": "Undercoating",
 }
 CERAMIC_PACKAGES = {
     "3-Year Protection": "Ceramic Coating (3-Year)",
@@ -692,6 +694,8 @@ def quote_estimate(services, size, ceramic_package):
             lines.append(f"{svc}: {_money(ADDON_PRICES['Headlight Restoration'])} flat")
         elif svc == "Paint Correction":
             lines.append(f"{svc}: quoted after inspection")
+        elif svc == "Undercoating":
+            lines.append(f"{svc}: quoted by vehicle size")
     return lines
 
 
