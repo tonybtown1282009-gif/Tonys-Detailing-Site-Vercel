@@ -81,8 +81,8 @@ VEHICLE_TYPES = ["Sedan", "SUV/Crossover", "Large SUV/Truck", "Minivan"]
 
 BASE_PRICES = {
     "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 180, "Minivan": 165},
-    "Interior Detail": {"Sedan": 120, "SUV/Crossover": 135, "Large SUV/Truck": 155, "Minivan": 145},
-    "Full Detail": {"Sedan": 195, "SUV/Crossover": 215, "Large SUV/Truck": 240, "Minivan": 225},
+    "Interior Detail": {"Sedan": 149, "SUV/Crossover": 169, "Large SUV/Truck": 179, "Minivan": 179},
+    "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Large SUV/Truck": 299, "Minivan": 299},
     # Ceramic coatings, priced by size like everything else. Both the 3-Year
     # and Elite run the full process (bug and
     # clay decon, IPA wipe down, single-stage enhancement polish) and take about

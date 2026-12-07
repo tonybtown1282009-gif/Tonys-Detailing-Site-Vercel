@@ -62,8 +62,8 @@ def test_parse_num_vehicles(raw, expected):
 def test_base_price_matrix():
     expected = {
         "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 180, "Minivan": 165},
-        "Interior Detail": {"Sedan": 120, "SUV/Crossover": 135, "Large SUV/Truck": 155, "Minivan": 145},
-        "Full Detail": {"Sedan": 195, "SUV/Crossover": 215, "Large SUV/Truck": 240, "Minivan": 225},
+        "Interior Detail": {"Sedan": 149, "SUV/Crossover": 169, "Large SUV/Truck": 179, "Minivan": 179},
+        "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Large SUV/Truck": 299, "Minivan": 299},
         "Ceramic Coating (3-Year)": {
             "Sedan": 799.99, "SUV/Crossover": 849.99, "Large SUV/Truck": 1049.99, "Minivan": 949.99,
         },
@@ -80,7 +80,7 @@ def test_base_price_matrix():
 
 
 def test_leather_addon_flat():
-    assert appmod.vehicle_cost("Full Detail", "Sedan", ["Leather Conditioning"], []) == 195 + 40
+    assert appmod.vehicle_cost("Full Detail", "Sedan", ["Leather Conditioning"], []) == 249 + 40
 
 
 def test_clay_iron_addon_scales_with_vehicle():
@@ -108,29 +108,29 @@ def test_coating_addon_prices():
         ("Wheel Face Coating (3-Year)", 250), ("Wheel Face Coating (5-Year)", 300),
         ("Glass & Trim Coating (3-Year)", 250), ("Glass & Trim Coating (5-Year)", 300),
     ]:
-        assert appmod.vehicle_cost("Full Detail", "Sedan", [addon], []) == 195 + price
+        assert appmod.vehicle_cost("Full Detail", "Sedan", [addon], []) == 249 + price
 
 
 def test_odor_addon_flat():
-    assert appmod.vehicle_cost("Interior Detail", "Sedan", ["Odor Eliminator"], []) == 120 + 50
+    assert appmod.vehicle_cost("Interior Detail", "Sedan", ["Odor Eliminator"], []) == 149 + 50
 
 
 def test_all_addons_stack():
-    # Sedan Full 195 + leather 40 + clay 60 + odor 50 = 345
+    # Sedan Full 249 + leather 40 + clay 60 + odor 50 = 399
     cost = appmod.vehicle_cost(
         "Full Detail", "Sedan",
         ["Leather Conditioning", "Clay & Iron Decontamination", "Odor Eliminator"], [],
     )
-    assert cost == 345
+    assert cost == 399
 
 
 def test_upcharges_sum():
-    # Sedan Interior 120 + 30 + 30 + 40 + 25 = 245
+    # Sedan Interior 149 + 30 + 30 + 40 + 25 = 274
     cost = appmod.vehicle_cost(
         "Interior Detail", "Sedan", [],
         ["Pet Hair", "Heavy Staining", "Smoke/Odor", "Excessive Debris"],
     )
-    assert cost == 245
+    assert cost == 274
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -138,7 +138,7 @@ def test_upcharges_sum():
 # ──────────────────────────────────────────────────────────────────────────
 def test_single_vehicle_no_discount():
     total, summary = appmod.calculate_estimate("1", "", veh("Full Detail", "Sedan"))
-    assert total == 195
+    assert total == 249
     assert summary == "None"
 
 
@@ -151,13 +151,13 @@ def test_referral_requires_full_detail_minimum():
 
 def test_referral_applies_to_full_detail():
     total, summary = appmod.calculate_estimate("1", "A Friend", veh("Full Detail", "Sedan"))
-    assert total == 160  # 195 - 35
+    assert total == 214  # 249 - 35
     assert "Referral (-$35.00)" in summary
 
 
 def test_referral_ignored_when_blank():
     total, summary = appmod.calculate_estimate("1", "   ", veh("Full Detail", "Sedan"))
-    assert total == 195
+    assert total == 249
     assert summary == "None"
 
 
@@ -165,48 +165,48 @@ def test_referral_ignored_when_blank():
 #  calculate_estimate — two vehicles
 # ──────────────────────────────────────────────────────────────────────────
 def test_two_vehicles_multi_discount():
-    # v1 Full SUV 215 + v2 Full SUV 215 = 430, less 10% = 387
+    # v1 Full SUV 279 + v2 Full SUV 279 = 558, less 10% = 502.2
     total, summary = appmod.calculate_estimate(
         "2", "", veh("Full Detail", "SUV/Crossover"), veh("Full Detail", "SUV/Crossover")
     )
-    assert total == 387.0
+    assert total == 502.2
     assert "Multi-vehicle 10%" in summary
     assert "Referral" not in summary
 
 
 def test_three_plus_prices_second_vehicle_twice():
-    # v1 Full SUV 215 + v2 Wash/Clay/Seal Sedan 140 x 2 = 495, less 10% = 445.5
+    # v1 Full SUV 279 + v2 Wash/Clay/Seal Sedan 140 x 2 = 559, less 10% = 503.1
     total, summary = appmod.calculate_estimate(
         "3+", "", veh("Full Detail", "SUV/Crossover"), veh("Wash n' Wax", "Sedan")
     )
-    assert total == 445.5
+    assert total == 503.1
     assert "Multi-vehicle 10%" in summary
 
 
 def test_referral_eligible_via_second_vehicle():
-    # v1 Wash/Clay/Seal Sedan 140 (not eligible) + v2 Full Sedan 195 (eligible) = 335
-    # multi 33.5, referral 35 => 335 - 68.5 = 266.5
+    # v1 Wash/Clay/Seal Sedan 140 (not eligible) + v2 Full Sedan 249 (eligible) = 389
+    # multi 38.9, referral 35 => 389 - 73.9 = 315.1
     total, summary = appmod.calculate_estimate(
         "2", "Bob", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Sedan")
     )
-    assert total == 266.5
-    assert "Multi-vehicle 10% (-$33.50)" in summary
+    assert total == 315.1
+    assert "Multi-vehicle 10% (-$38.90)" in summary
     assert "Referral (-$35.00)" in summary
 
 
 def test_full_stack_two_vehicles_with_addons():
-    # v1 Full SUV 215 + leather 40 + clay(SUV) 70 = 325
-    # v2 Interior Sedan 120 + pet hair 30 = 150
-    # subtotal 475, multi 47.5, referral 35 => 392.5
+    # v1 Full SUV 279 + leather 40 + clay(SUV) 70 = 389
+    # v2 Interior Sedan 149 + pet hair 30 = 179
+    # subtotal 568, multi 56.8, referral 35 => 476.2
     total, summary = appmod.calculate_estimate(
         "2", "Bob",
         veh("Full Detail", "SUV/Crossover", ["Leather Conditioning", "Clay & Iron Decontamination"]),
         veh("Interior Detail", "Sedan", [], ["Pet Hair"]),
     )
-    assert total == 392.5
-    assert "Multi-vehicle 10% (-$47.50)" in summary
+    assert total == 476.2
+    assert "Multi-vehicle 10% (-$56.80)" in summary
     assert "Referral (-$35.00)" in summary
-    assert "Total saved: $82.50" in summary
+    assert "Total saved: $91.80" in summary
 
 
 def test_second_vehicle_ignored_when_count_one():
@@ -282,7 +282,7 @@ def test_book_endpoint_success_two_vehicles(client):
     assert res.status_code == 200
     data = res.get_json()
     assert data["ok"] is True
-    assert data["total_estimate"] == 392.5
+    assert data["total_estimate"] == 476.2
     assert "Referral" in data["discount_applied"]
 
 
@@ -301,9 +301,9 @@ def test_book_endpoint_persists_second_vehicle(client):
     assert row["service_2"] == "Interior Detail"
     assert row["addons_2"] == "Odor Eliminator"
     assert row["upcharges_2"] == "Smoke/Odor"
-    # v1 Full Sedan 195 + v2 Interior Detail Minivan (145 + odor 50 + smoke 40 = 235)
+    # v1 Full Sedan 249 + v2 Interior Detail Minivan (179 + odor 50 + smoke 40 = 269)
     # subtotal 430, multi 10% 43 => 387
-    assert row["total_estimate"] == 387.0
+    assert row["total_estimate"] == 466.2
 
 
 def test_book_endpoint_clears_v2_when_single(client):
