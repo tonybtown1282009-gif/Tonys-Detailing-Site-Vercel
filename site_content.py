@@ -323,6 +323,32 @@ WHY_US = [
 
 # Verbatim from Tony's Google reviews (see /reviews).
 REVIEWS = [
+    ('Kathi Heim', 'Truck',
+     'Took in my truck that hadn’t been cleaned inside for several years it came out looking like it belonged on the show room floor. Great job Antonio!!!'),
+    ('A G', '2 Vehicles',
+     'Highly recommend using Tony! Absolutely fantastic experience! Had both of our vehicles detailed within 24 hours, and they did an outstanding job on both. The convenience of getting them done over the weekend made it even better. Both vehicles look amazing, inside and out! Great service, great work, and excellent turnaround time. Highly recommend them to anyone looking to get their vehicle detailed. We will definitely be back!'),
+    ('Tori Orlando', 'Mercedes',
+     'Tony did such an amazing job! Absolutely love how my white Mercedes turned out!🤍✨ It’s so fresh and clean! He truly cares about his work! I definitely recommend him! 🙌'),
+    ('David Sensibello', 'Truck',
+     'Tony did an amazing job on my truck. It has not been detailed in five years and his attention to detail made it looks brand new. He is very knowledgeable on all the latest cleaning techniques and has all the appropriate tools and cleaners. I will never use anybody else.'),
+    ('Michael Primerano', '2 Vehicles',
+     "Honest and straightforward pricing. Showed up on time. Didn't stop until everything was perfect. We had two vehicles done right in our driveway. Highly recommend!"),
+    ('Kate McDermott', 'Farm Truck',
+     'Tony was an absolute professional! Took on a big job with our farm truck and it came out spectacular! Highly recommend this service!'),
+    ('Angela Cooper', '2 Vehicles',
+     'Tony was incredibly professional and worked hard to detail two of our vehicles. Communication was great, service was stellar, and we have referred him to others! We plan to have him back when we need detailed service. We can’t believe how great our cars look!'),
+    ('Ethan', '',
+     'Tony did an exceptional job detailing my car! He got all the stains out of the seats, washed and vacuumed the carpets until they looked brand new, and left the dash and center console spotless. The exterior looks fantastic too with a new shine. Highly recommend!'),
+    ('Ayed', '',
+     'Absolutely amazing work! He made my car look brand new, inside and out. The attention to detail was crazy, and you can tell he takes pride in his work. Everything came out clean, fresh, and looking better than I expected. I’m genuinely impressed with how the car turned out. If you’re looking for someone who actually cares about the quality of their work, I highly recommend him. I’ll definitely be coming back!'),
+    ('Elaine WCopeland', 'Euclid, OH',
+     'Tony did an excellent job in detailing my vehicle. It actually looked brand new all over again. Excellent detail in every aspect inside and out! Will definitely hire him again! Very professional and excellent service.'),
+    ('I Am Sub', 'Honda Civic',
+     'Had my Honda Civic detailed by Tony and couldn’t be happier with the results. He was thorough and clearly took pride in the work — the interior and exterior both came out looking better than I expected. Attention to detail was on point, and you can tell he genuinely cares about doing a good job. Highly recommend Tony if you want your car looking its best'),
+    ('Colin Jackson', '',
+     'I’ve had a lot of car details over the years and by far this is the best detail I’ve ever had and at such a great cost highly recommend Antonio Baldwin'),
+    ('M Sami ullah', '',
+     'Affordable Service. On time. Great pricing worth every single penny. Highly recommend recommended to everyone.'),
     ("Megan", "SUV",
      "Tony did a great job detailing my SUV. Everything looks and smells great. I "
      "reached out to see if he could help find a ring I dropped between the seats. "
