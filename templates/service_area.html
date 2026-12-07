@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% set prices = {'interior': money(BASE_PRICES['Interior Detail']['Sedan']), 'full': money(BASE_PRICES['Full Detail']['Sedan']), 'ceramic': money(BASE_PRICES['Ceramic Coating (3-Year)']['Sedan'])} %}
+{% set faqs = [
+  ('What areas does Tony\'s Detailing serve?',
+   "We're based in Chardon, Ohio and serve all of Geauga County, all of Lake County, and the eastern Cuyahoga County suburbs — " ~ A.TOWNS|length ~ " cities, villages and townships in all. Every town has its own page below."),
+  ('Is there a travel fee?',
+   'No travel fee within about 15 miles of Chardon, which covers nearly all of Geauga County and most of Lake County. From 15 to 25 miles out the minimum service is a Full Detail plus a $15–$25 travel fee. Beyond 25 miles we quote case by case.'),
+  ('Do you only do mobile detailing?',
+   'We come to your home or office most of the year. In the coldest months we work out of our shop, where we also apply Fluid Film undercoating on a lift.'),
+  ('How much does a car detail cost in Northeast Ohio?',
+   'At Tony\'s Detailing, an Interior Detail starts at ' ~ prices.interior ~ ', a Full Detail at ' ~ prices.full ~ ', and ceramic coating at ' ~ prices.ceramic ~ ' for a sedan. SUVs, trucks and minivans are priced by size, and condition upcharges are confirmed before work starts.')
+] %}
+{% block title %}Service Area — Lake, Geauga & East Cuyahoga Counties | Tony's Detailing{% endblock %}
+{% block description %}Tony's Detailing serves {{ A.TOWNS|length }} communities across Lake County, Geauga County and eastern Cuyahoga County, Ohio. Find your town, distance and pricing.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faqs %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow">Where We Work</span>
+    <h1>Our Service Area</h1>
+    <p class="lede">Based in Chardon, Ohio. Serving {{ A.TOWNS|length }} cities, villages and townships across Geauga County, Lake County and eastern Cuyahoga County — at your home or office, or at our shop in winter.</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn btn-primary btn-lg" data-quote="">Get a Free Quote {{ icon('arrow-right') }}</a>
+      <a href="tel:{{ c.PHONE_TEL }}" class="btn btn-ghost btn-lg">{{ icon('phone') }} {{ c.PHONE_DISPLAY }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="area-tiers">
+      <div class="pkg"><small>Within 15 miles</small><b>Standard</b><span>All services available. No travel fee.</span></div>
+      <div class="pkg"><small>15–25 miles</small><b>+$15–$25</b><span>Full Detail minimum, plus a modest travel fee.</span></div>
+      <div class="pkg"><small>Beyond 25 miles</small><b>Quoted</b><span>Case by case, based on distance and scheduling.</span></div>
+    </div>
+    {% for key in ['geauga', 'lake', 'cuyahoga'] %}{% set co = A.COUNTIES[key] %}
+    <div class="sec-head" style="margin-top:44px"><div><h2><a href="/{{ co.slug }}">{{ co.name }}</a></h2><p>{{ co.intro }}</p></div><a href="/{{ co.slug }}" class="link-arrow">{{ co.name }} {{ icon('arrow-right') }}</a></div>
+    <div class="chips">
+      {% for t in A.towns_in(key) %}<a href="/{{ t.slug }}">{{ t.name }}</a>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Good To Know</span><h2>Service Area Questions</h2></div></div>
+    <div class="faq">
+      {% for q, a in faqs %}<details><summary>{{ q }} {{ icon('chevron-down') }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ m.quote_section() }}
+{% endblock %}
+{% block scripts %}<script src="/static/quote.js?v=3" defer></script>{% endblock %}

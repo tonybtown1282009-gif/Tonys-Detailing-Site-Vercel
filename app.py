@@ -26,6 +26,7 @@ from flask import (
 )
 
 import site_content
+import areas
 
 try:
     from dotenv import load_dotenv
@@ -988,6 +989,13 @@ TEMPLATE_PAGES = (
     ("/contact", "contact.html", {}),
     ("/quote", "quote.html", {}),
     ("/privacy", "privacy.html", {}),
+) + (
+    ("/service-area", "service_area.html", {}),
+) + tuple(
+    (f"/{co['slug']}", "county.html", {"county": key})
+    for key, co in areas.COUNTIES.items()
+) + tuple(
+    (f"/{t['slug']}", "town.html", {"town": t["slug"]}) for t in areas.page_towns()
 )
 
 # Meta-ad landing pages: linkable, noindex, kept out of the sitemap.
@@ -1114,6 +1122,7 @@ def _site_context():
         "CONTACT_METHODS": CONTACT_METHODS,
         "CALL_TIMES": CALL_TIMES,
         "SITE_URL": SITE_URL,
+        "A": areas,
         "AREA_PAGES": AREA_PAGES,
         "MAINTENANCE_SCOPE_NOTE": MAINTENANCE_SCOPE_NOTE,
         "year": datetime.now().year,
@@ -1166,7 +1175,14 @@ def robots_txt():
     never compete with production in the index.
     """
     if is_canonical_host():
-        body = (
+        # AI search and assistant crawlers are welcomed by name so answer
+        # engines (ChatGPT, Claude, Perplexity, Gemini) can cite the site.
+        ai_bots = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot",
+                   "Claude-SearchBot", "Claude-User", "PerplexityBot",
+                   "Perplexity-User", "Google-Extended", "Applebot-Extended",
+                   "Bingbot")
+        body = "".join(f"User-agent: {b}\nAllow: /\nDisallow: /api/\n\n" for b in ai_bots)
+        body += (
             "User-agent: *\n"
             "Allow: /\n"
             "Disallow: /api/\n"
@@ -1175,6 +1191,81 @@ def robots_txt():
     else:
         body = "User-agent: *\nDisallow: /\n"
     return body, 200, {"Content-Type": "text/plain; charset=utf-8"}
+
+
+@app.route("/llms.txt")
+def llms_txt():
+    """Plain-language business facts for AI assistants and answer engines.
+
+    Built from the same price tables and town list the site renders, so it
+    can never drift from the public pages.
+    """
+    c = site_content
+    p = BASE_PRICES
+
+    def row(name, key=None):
+        r = p[key or name]
+        return (f"- {name}: {_money(r['Sedan'])} sedan / {_money(r['SUV/Crossover'])} SUV or crossover / "
+                f"{_money(r['Large SUV/Truck'])} large SUV or truck / {_money(r['Minivan'])} minivan")
+
+    shop = areas.shop_line()
+    lines = [
+        "# Tony's Detailing",
+        "",
+        "> Owner-operated auto detailing business based in Chardon, Ohio, run by owner Tony. "
+        "Serves Geauga County, Lake County and eastern Cuyahoga County. Mobile detailing at customers' "
+        "homes and offices; shop drop-off in the coldest months. "
+        "Rated 5.0 stars on Google.",
+        "",
+        "## Contact",
+        f"- Phone: {c.PHONE_DISPLAY}",
+        f"- Email: {c.EMAIL}",
+        f"- Website: {SITE_URL}/",
+        f"- Free quote: {SITE_URL}/quote",
+        "- Google reviews: https://maps.google.com/?cid=18202185887215970205",
+    ]
+    if shop:
+        lines.append(f"- Shop (drop-off): {shop}")
+    lines += [
+        "- Hours: by appointment, weekdays and weekends",
+        "- Payment: cash, Zelle or Venmo, due after the work is done",
+        "",
+        "## Services and starting prices (USD)",
+        row("Interior Detail"),
+        row("Full Detail (interior + exterior)", "Full Detail"),
+        row("Wash n' Wax (exterior)", "Wash n' Wax"),
+        row("Ceramic Coating, 3-Year", "Ceramic Coating (3-Year)"),
+        row("Ceramic Coating, Elite 5-Year", "Ceramic Coating (Elite 5-Year)"),
+        f"- Headlight Restoration: {_money(ADDON_PRICES['Headlight Restoration'])} flat per set",
+        "- Paint Correction (one-step and multi-step): quoted after inspection",
+        "- Fluid Film Undercoating (rust protection, applied on a lift at the shop): quoted by vehicle size",
+        f"- Add-ons: clay & iron decontamination {_money(CLAY_PRICES['Sedan'])}–{_money(CLAY_PRICES['Large SUV/Truck'])}, "
+        f"leather conditioning {_money(ADDON_PRICES['Leather Conditioning'])}, odor treatment quoted by severity",
+        "- RV and boat detailing: quoted by size and condition",
+        "- Condition upcharges (heavy pet hair, stains, odor) are confirmed before work starts.",
+        "",
+        "## Service area",
+        f"- No travel fee within {AREA_STANDARD_MI} miles of Chardon (most of Geauga and Lake County).",
+        f"- {AREA_STANDARD_MI}–{AREA_EXTENDED_MI} miles: Full Detail minimum plus a $15–$25 travel fee.",
+        f"- Beyond {AREA_EXTENDED_MI} miles: quoted case by case.",
+        f"- Full list: {SITE_URL}/service-area",
+    ]
+    for key, co in areas.COUNTIES.items():
+        lines += ["", f"### {co['name']} ({SITE_URL}/{co['slug']})"]
+        for t in areas.towns_in(key):
+            lines.append(f"- {t['name']}: {SITE_URL}/{t['slug']}")
+    lines += [
+        "",
+        "## Key pages",
+        f"- Services & pricing: {SITE_URL}/services",
+        f"- Ceramic coating: {SITE_URL}/ceramic-coating",
+        f"- Undercoating: {SITE_URL}/undercoating",
+        f"- Reviews: {SITE_URL}/reviews",
+        f"- FAQ: {SITE_URL}/faq",
+        f"- About: {SITE_URL}/about",
+        "",
+    ]
+    return "\n".join(lines), 200, {"Content-Type": "text/plain; charset=utf-8"}
 
 
 @app.route("/sitemap.xml")

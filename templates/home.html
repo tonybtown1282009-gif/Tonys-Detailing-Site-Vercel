@@ -17,12 +17,27 @@
   "image": "{{ SITE_URL }}/assets/og-card.jpg",
   "logo": "{{ SITE_URL }}/assets/logo.png",
   "priceRange": "$$",
-  "address": {"@type": "PostalAddress", "addressLocality": "Chardon", "addressRegion": "OH", "addressCountry": "US"},
+  {% if A.SHOP.street %}"address": {"@type": "PostalAddress", "streetAddress": {{ A.SHOP.street|tojson }}, "addressLocality": {{ A.SHOP.city|tojson }}, "addressRegion": "OH", "postalCode": {{ A.SHOP.zip|tojson }}, "addressCountry": "US"},
+  {% else %}"address": {"@type": "PostalAddress", "addressLocality": "Chardon", "addressRegion": "OH", "postalCode": "44024", "addressCountry": "US"},
+  {% endif %}"sameAs": ["https://maps.google.com/?cid=18202185887215970205"{% for name, url in c.SOCIAL.items() if url %}, {{ url|tojson }}{% endfor %}],
+  "paymentAccepted": "Cash, Zelle, Venmo",
+  "knowsAbout": ["Mobile car detailing", "Interior detailing", "Ceramic coating", "Paint correction", "Headlight restoration", "Fluid Film undercoating", "RV detailing", "Boat detailing"],
   "areaServed": [
     {"@type": "AdministrativeArea", "name": "Geauga County, OH"},
     {"@type": "AdministrativeArea", "name": "Lake County, OH"},
-    {"@type": "AdministrativeArea", "name": "Eastern Cuyahoga County, OH"}
-  ]
+    {"@type": "AdministrativeArea", "name": "Cuyahoga County, OH"}{% for t in A.TOWNS %},
+    {"@type": "City", "name": {{ (t.name.split(' (')[0] ~ ', OH')|tojson }}}{% endfor %}
+  ],
+  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Detailing Services", "itemListElement": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior Detail"}, "price": {{ BASE_PRICES['Interior Detail']['Sedan']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Detail"}, "price": {{ BASE_PRICES['Full Detail']['Sedan']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wash n' Wax"}, "price": {{ BASE_PRICES["Wash n' Wax"]['Sedan']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic Coating (3-Year)"}, "price": {{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic Coating (Elite 5-Year)"}, "price": {{ BASE_PRICES['Ceramic Coating (Elite 5-Year)']['Sedan']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Headlight Restoration"}, "price": {{ ADDON_PRICES['Headlight Restoration']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paint Correction"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fluid Film Undercoating"}}
+  ]}
 }
 </script>
 {% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% set t = A.TOWN_BY_SLUG[town] %}
+{% set short = t.name.split(' (')[0] %}
+{% set co = A.COUNTIES[t.county] %}
+{% set mi = A.miles(t) %}
+{% set tr = A.tier(t) %}
+{% set prices = {'interior': money(BASE_PRICES['Interior Detail']['Sedan']), 'full': money(BASE_PRICES['Full Detail']['Sedan']), 'ceramic': money(BASE_PRICES['Ceramic Coating (3-Year)']['Sedan'])} %}
+{% set faqs = A.town_faqs(t, prices) %}
+{% set near = A.nearby(t, 8) %}
+{% set tags = t.tags %}
+{% block title %}Car Detailing in {{ short }}, OH | Tony's Detailing{% endblock %}
+{% block description %}Mobile car detailing in {{ short }}, Ohio ({{ co.name }}). Interior from {{ prices.interior }}, full detail from {{ prices.full }}, ceramic coating and Fluid Film undercoating. Call {{ c.PHONE_DISPLAY }}.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":{{ ('Car Detailing in ' ~ short ~ ', OH')|tojson }},"serviceType":"Auto Detailing",
+ "description":{{ t.blurb|tojson }},
+ "areaServed":{"@type":"City","name":{{ (short ~ ', OH')|tojson }},"containedInPlace":{"@type":"AdministrativeArea","name":{{ (co.name|replace('Eastern ', '') ~ ', OH')|tojson }}}},
+ "offers":[
+  {"@type":"Offer","name":"Interior Detail","price":{{ BASE_PRICES['Interior Detail']['Sedan']|tojson }},"priceCurrency":"USD"},
+  {"@type":"Offer","name":"Full Detail","price":{{ BASE_PRICES['Full Detail']['Sedan']|tojson }},"priceCurrency":"USD"},
+  {"@type":"Offer","name":"Ceramic Coating (3-Year)","price":{{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }},"priceCurrency":"USD"}],
+ "provider":{"@type":"AutoWash","@id":"{{ SITE_URL }}/#business","name":"Tony's Detailing","telephone":"+12169034783","url":"{{ SITE_URL }}/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faqs %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"Service Area","item":"{{ SITE_URL }}/service-area"},
+ {"@type":"ListItem","position":3,"name":{{ co.name|tojson }},"item":"{{ SITE_URL }}/{{ co.slug }}"},
+ {"@type":"ListItem","position":4,"name":{{ short|tojson }},"item":"{{ SITE_URL }}/{{ t.slug }}"}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="phero has-img">
+  {{ m.img('svc-full-detail', 900, '', '100vw', [520, 900], eager=True) }}
+  <div class="wrap">
+    <span class="eyebrow"><a href="/{{ co.slug }}" style="color:inherit">{{ co.name }}</a> &middot; {{ t.kind|title|replace(' And ', ' & ') }}</span>
+    <h1>Car Detailing in {{ short }}, Ohio</h1>
+    <p class="lede">{{ t.blurb }}</p>
+    <div class="price-chip">{% if tr == 'standard' %}About {{ mi|round|int }} miles from Chardon &middot; <b>No travel fee</b>{% else %}About {{ mi|round|int }} miles from Chardon &middot; <b>Extended area</b>{% endif %}</div>
+    <div class="hero-actions">
+      <a href="#quote" class="btn btn-primary btn-lg" data-quote="">Get a Free Quote {{ icon('arrow-right') }}</a>
+      <a href="tel:{{ c.PHONE_TEL }}" class="btn btn-ghost btn-lg">{{ icon('phone') }} {{ c.PHONE_DISPLAY }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div class="card">
+      <h2 style="font-size:22px">Detailing Services in {{ short }}</h2>
+      <ul class="checks">
+        {% if 'snowbelt' in tags or 'rural' in tags %}<li>{{ icon('check') }}<span><a href="/undercoating"><b>Fluid Film Undercoating</b></a> — salt and rust protection for the frame, brake lines and underbody.</span></li>{% endif %}
+        {% if 'estate' in tags or 'lake' in tags %}<li>{{ icon('check') }}<span><a href="/ceramic-coating"><b>Ceramic Coating</b></a> — 3-Year and Elite 5-Year protection, from {{ prices.ceramic }}.</span></li>{% endif %}
+        <li>{{ icon('check') }}<span><a href="/full-detail"><b>Full Detail</b></a> — complete interior and exterior, from {{ prices.full }}.</span></li>
+        <li>{{ icon('check') }}<span><a href="/interior-detailing"><b>Interior Detail</b></a> — vacuum, shampoo, steam and every surface, from {{ prices.interior }}.</span></li>
+        {% if not ('estate' in tags or 'lake' in tags) %}<li>{{ icon('check') }}<span><a href="/ceramic-coating"><b>Ceramic Coating</b></a> — long-term paint protection, from {{ prices.ceramic }}.</span></li>{% endif %}
+        <li>{{ icon('check') }}<span><a href="/paint-correction"><b>Paint Correction</b></a> — removes swirls, light scratches and oxidation.</span></li>
+        <li>{{ icon('check') }}<span><a href="/headlight-restoration"><b>Headlight Restoration</b></a> — {{ money(ADDON_PRICES['Headlight Restoration']) }} flat per set.</span></li>
+        {% if not ('snowbelt' in tags or 'rural' in tags) %}<li>{{ icon('check') }}<span><a href="/undercoating"><b>Fluid Film Undercoating</b></a> — road salt protection for the underbody.</span></li>{% endif %}
+        {% if 'boats' in tags %}<li>{{ icon('check') }}<span><a href="/boat-detailing"><b>Boat Detailing</b></a> — before launch or at haul-out.</span></li>{% endif %}
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:22px">How It Works in {{ short }}</h2>
+      <ul class="checks">
+        {% if tr == 'standard' %}
+        <li>{{ icon('map-pin') }}<span>{{ short }} is about {{ mi|round|int }} miles from our Chardon base — inside our standard area, so <b>no travel fee</b> and every service is available.</span></li>
+        {% else %}
+        <li>{{ icon('map-pin') }}<span>{{ short }} is about {{ mi|round|int }} miles from our Chardon base, in our extended area: <b>Full Detail minimum</b> plus a $15–$25 travel fee.</span></li>
+        {% endif %}
+        <li>{{ icon('droplets') }}<span>All we need is a parking spot, a standard outlet and, for some jobs, an outdoor spigot.</span></li>
+        <li>{{ icon('shield-check') }}<span>In the coldest months we work out of our shop{% if A.shop_line() %} at {{ A.shop_line() }}{% endif %} — drop the car off and pick it up done.</span></li>
+        <li>{{ icon('badge-check') }}<span>5.0 stars on Google from local customers. Your price is confirmed before any work starts.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="pricing">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Transparent Pricing</span><h2>{{ short }} Detailing Prices</h2><p>Same prices everywhere we work. Condition upcharges (heavy pet hair, stains, odor) are confirmed before we start.</p></div></div>
+    {% set cols = [('Sedan','Sedan'),('SUV/Crossover','SUV / Crossover'),('Large SUV/Truck','Lg. SUV / Truck'),('Minivan','Minivan')] %}
+    <div class="tbl-wrap">
+      <table class="ptbl">
+        <thead><tr><th>Service</th>{% for _, label in cols %}<th>{{ label }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in ['Interior Detail', 'Full Detail', 'Ceramic Coating (3-Year)', 'Ceramic Coating (Elite 5-Year)'] %}
+          <tr><td>{{ row }}</td>{% for key, label in cols %}<td data-label="{{ label }}">{{ money(BASE_PRICES[row][key]) if BASE_PRICES[row][key] else '—' }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{{ m.reviews_section() }}
+
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Good To Know</span><h2>{{ short }} Detailing Questions</h2></div><a href="/faq" class="link-arrow">All FAQs {{ icon('arrow-right') }}</a></div>
+    <div class="faq">
+      {% for q, a in faqs %}<details><summary>{{ q }} {{ icon('chevron-down') }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Nearby</span><h2>We Also Detail Near {{ short }}</h2></div><a href="/{{ co.slug }}" class="link-arrow">All of {{ co.name }} {{ icon('arrow-right') }}</a></div>
+    <div class="chips">
+      {% for n in near %}<a href="/{{ n.slug }}">{{ n.name.split(' (')[0] }}</a>{% endfor %}
+      <a href="/service-area">Full service area</a>
+    </div>
+  </div>
+</section>
+
+{{ m.quote_section('', 'Get a Free Quote in ' ~ short) }}
+{% endblock %}
+{% block scripts %}<script src="/static/quote.js?v=3" defer></script>{% endblock %}

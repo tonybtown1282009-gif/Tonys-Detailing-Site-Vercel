@@ -136,6 +136,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="/reviews">Reviews</a></li>
           <li><a href="/gallery">Gallery</a></li>
           <li><a href="/faq">FAQ</a></li>
+          <li><a href="/service-area">Service Area</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/privacy">Privacy Policy</a></li>
         </ul>
@@ -151,9 +152,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="foot-social" style="margin-top:20px"><a href="/quote" data-quote="">Get a Free Quote</a></div>
       </div>
     </div>
-    <div class="chips" style="margin-top:36px" aria-label="Towns we serve">
-      {% for slug in AREA_PAGES %}<a href="/{{ slug }}">{{ c.AREA_PAGES_LABELS[slug] }}</a>{% endfor %}
-      <a href="/services#area">All service areas</a>
+    <div class="chips" style="margin-top:36px" aria-label="Areas we serve">
+      {% for key, co in A.COUNTIES.items() %}<a href="/{{ co.slug }}">{{ co.name }}</a>{% endfor %}
+      {% for slug in ['chardon','mentor','willoughby','painesville','chesterland','eastlake','willowick','wickliffe','kirtland','concord-township','bainbridge-township','chagrin-falls','gates-mills','hunting-valley','pepper-pike','moreland-hills','bentleyville','solon','beachwood','lyndhurst','euclid'] %}<a href="/{{ slug }}">{{ A.TOWN_BY_SLUG[slug].name.split(' (')[0] }}</a>{% endfor %}
+      <a href="/service-area">All {{ A.TOWNS|length }} towns we serve</a>
     </div>
     <div class="foot-legal">
       <p>&copy; {{ year }} Tony's Detailing &middot; Chardon, OH. Prices subject to change; final quote confirmed on arrival. &middot; <a href="/privacy">Privacy Policy</a></p>

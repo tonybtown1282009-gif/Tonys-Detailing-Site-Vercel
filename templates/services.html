@@ -101,7 +101,7 @@
 <section class="sec sec-alt" id="area">
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">Where We Work</span><h2>Service Area</h2>
-      <p>Based in Chardon, Ohio — serving Geauga, eastern Cuyahoga, and Lake counties. We come to you.</p></div></div>
+      <p>Based in Chardon, Ohio — serving <a href="/geauga-county">Geauga</a>, <a href="/lake-county">Lake</a> and <a href="/east-cuyahoga-county">eastern Cuyahoga</a> counties. We come to you. <a href="/service-area">See the full service area</a>.</p></div></div>
     <div class="area-tiers">
       <div class="pkg"><small>Within 15 miles</small><b>Standard</b><span>All services available. No distance surcharge.</span></div>
       <div class="pkg"><small>15–25 miles</small><b>+$15–$25</b><span>Extended area toward Beachwood and surrounding suburbs. Full Detail is the minimum service, with a modest surcharge based on exact location.</span></div>
@@ -109,8 +109,7 @@
     </div>
     <h3 style="margin-top:32px;text-transform:uppercase;font-size:15px;letter-spacing:.06em">Towns We Serve</h3>
     <div class="chips">
-      {% for slug in AREA_PAGES %}<a href="/{{ slug }}">{{ c.AREA_PAGES_LABELS[slug] }}</a>{% endfor %}
-      {% for t in c.TOWNS if t not in c.AREA_PAGES_LABELS.values() %}<span>{{ t }}</span>{% endfor %}
+      {% for t in A.TOWNS|sort(attribute='name') %}<a href="/{{ t.slug }}">{{ t.name.split(' (')[0] }}</a>{% endfor %}
     </div>
   </div>
 </section>
