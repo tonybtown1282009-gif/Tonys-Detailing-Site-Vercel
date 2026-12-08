@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% set co = A.COUNTIES[county] %}
+{% set towns = A.towns_in(county) %}
+{% set prices = {'interior': money(BASE_PRICES['Interior Detail']['Sedan']), 'full': money(BASE_PRICES['Full Detail']['Sedan']), 'ceramic': money(BASE_PRICES['Ceramic Coating (3-Year)']['Sedan'])} %}
+{% set short_county = co.name|replace('Eastern ', '') %}
+{% set faqs = [
+  ('Who offers mobile car detailing in ' ~ co.name ~ ', Ohio?',
+   "Tony's Detailing is a Chardon-based, owner-operated detailing business serving every town in " ~ co.name ~ ". We come to your home or office, and in winter we work out of our shop. We're rated 5.0 stars on Google."),
+  ('How much does car detailing cost in ' ~ co.name ~ '?',
+   'An Interior Detail starts at ' ~ prices.interior ~ ', a Full Detail at ' ~ prices.full ~ ', and ceramic coating at ' ~ prices.ceramic ~ ' for a sedan. SUVs and trucks are priced by size. Headlight restoration is ' ~ money(ADDON_PRICES['Headlight Restoration']) ~ ' flat.'),
+  ('Is there a travel fee in ' ~ co.name ~ '?',
+   'No travel fee within about 15 miles of Chardon. Towns 15–25 miles out are in our extended area: Full Detail minimum plus a $15–$25 travel fee. Each town page below shows its distance.'),
+  ('Do you offer undercoating and ceramic coating in ' ~ co.name ~ '?',
+   'Yes. We apply Fluid Film undercoating on a lift at our shop, and ceramic coating (3-Year and Elite 5-Year) at your home or at the shop.')
+] %}
+{% block title %}{{ co.title }} | Tony's Detailing{% endblock %}
+{% block description %}{{ co.desc }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":{{ ('Car Detailing in ' ~ co.name ~ ', OH')|tojson }},"serviceType":"Auto Detailing",
+ "description":{{ co.intro|tojson }},
+ "areaServed":[{"@type":"AdministrativeArea","name":{{ (short_county ~ ', OH')|tojson }}}{% for t in towns %},{"@type":"City","name":{{ (t.name.split(' (')[0] ~ ', OH')|tojson }}}{% endfor %}],
+ "provider":{"@type":"AutoWash","@id":"{{ SITE_URL }}/#business","name":"Tony's Detailing","telephone":"+12169034783","url":"{{ SITE_URL }}/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faqs %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"Service Area","item":"{{ SITE_URL }}/service-area"},
+ {"@type":"ListItem","position":3,"name":{{ co.name|tojson }},"item":"{{ SITE_URL }}/{{ co.slug }}"}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow"><a href="/service-area" style="color:inherit">Service Area</a> &middot; {{ towns|length }} Communities</span>
+    <h1>{{ co.h1 }}</h1>
+    <p class="lede">{{ co.intro }}</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn btn-primary btn-lg" data-quote="">Get a Free Quote {{ icon('arrow-right') }}</a>
+      <a href="tel:{{ c.PHONE_TEL }}" class="btn btn-ghost btn-lg">{{ icon('phone') }} {{ c.PHONE_DISPLAY }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Every Town</span><h2>Where We Detail in {{ co.name }}</h2><p>Distances are from our Chardon base. Pick your town for local details, pricing and FAQs.</p></div></div>
+    <div class="tbl-wrap">
+      <table class="ptbl">
+        <thead><tr><th>Town</th><th>Type</th><th>Distance</th><th>Service</th></tr></thead>
+        <tbody>
+          {% for t in towns %}{% set tr = A.tier(t) %}
+          <tr><td><a href="/{{ t.slug }}"><b>{{ t.name }}</b></a></td><td data-label="Type">{{ t.kind|title|replace(' And ', ' & ') }}</td><td data-label="Distance">~{{ A.miles(t)|round|int }} mi</td><td data-label="Service">{% if tr == 'standard' %}No travel fee{% else %}Extended — Full Detail min.{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{{ m.reviews_section(alt=True) }}
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Good To Know</span><h2>{{ co.name }} Detailing Questions</h2></div></div>
+    <div class="faq">
+      {% for q, a in faqs %}<details><summary>{{ q }} {{ icon('chevron-down') }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+    <div class="chips" style="margin-top:28px">
+      {% for k, other in A.COUNTIES.items() if k != county %}<a href="/{{ other.slug }}">{{ other.name }}</a>{% endfor %}
+      <a href="/service-area">Full service area</a>
+    </div>
+  </div>
+</section>
+
+{{ m.quote_section('', 'Get a Free Quote in ' ~ co.name) }}
+{% endblock %}
+{% block scripts %}<script src="/static/quote.js?v=3" defer></script>{% endblock %}

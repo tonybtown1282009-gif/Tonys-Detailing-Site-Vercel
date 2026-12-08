@@ -430,9 +430,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 def body(town, pricing_rows):
     others = [t for t in TOWNS if t["slug"] != town["slug"]]
+    # The five sister pages, then the closest towns from the full service
+    # area list (areas.py), the county hub and the full service-area page.
+    import sys
+    sys.path.insert(0, BASE_DIR)
+    import areas
+    links = [(t["slug"], t["name"]) for t in others]
+    have = {s for s, _ in links} | {town["slug"]}
+    for t in areas.nearby(areas.TOWN_BY_SLUG[town["slug"]], 12):
+        if t["slug"] not in have and len(links) < 11:
+            links.append((t["slug"], t["name"].split(" (")[0]))
+            have.add(t["slug"])
+    links += [("east-cuyahoga-county", "All Eastern Cuyahoga"), ("service-area", "Full Service Area")]
     nearby = "\n".join(
-        f'        <a href="/{t["slug"]}" class="btn ghost sm">{t["name"]}</a>'
-        for t in others
+        f'        <a href="/{slug}" class="btn ghost sm">{name}</a>'
+        for slug, name in links
     )
     return f"""
 <div id="panes">

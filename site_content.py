@@ -12,7 +12,9 @@ To change a service description, edit it here and push.
 PHONE_DISPLAY = "(216) 903-4783"
 PHONE_TEL = "+12169034783"
 EMAIL = "tonysdetailing.net@gmail.com"
-GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Tony%27s+Detailing+Chardon+OH"
+GOOGLE_REVIEWS_URL = "https://maps.google.com/?cid=18202185887215970205"
+GOOGLE_PLACE_ID = "ChIJ5wSuS8Fzq4ERneciB6Anm_w"
+GOOGLE_WRITE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ5wSuS8Fzq4ERneciB6Anm_w"
 
 # Social profiles. Leave a value empty to hide its icon — never link a
 # placeholder. Send Claude the real URLs to fill these in.
@@ -39,7 +41,7 @@ FAQ = {
     ),
     "payment": (
         "What payment methods do you accept?",
-        "We currently accept cash only. Payment is due after the detail is finished "
+        "We accept cash, Zelle and Venmo. Payment is due after the detail is finished "
         "and you're happy with the result.",
     ),
     "weather": (
@@ -412,18 +414,9 @@ REVIEWS = [
     ('M Sami ullah', '',
      'Affordable Service. On time. Great pricing worth every single penny. Highly recommend recommended to everyone.'),
     ("Megan", "SUV",
-     "Tony did a great job detailing my SUV. Everything looks and smells great. I "
-     "reached out to see if he could help find a ring I dropped between the seats. "
-     "Not only did he go above and beyond cleaning the car, he took out the seat "
-     "and dug through the carpet and found my ring. I am forever grateful and "
-     "highly recommend having Tony take care of your needs."),
+     'Tony did a great job detailing my SUV. Everything looks and smell great. I reached out to him to see if he could work with me on finding a ring I dropped between the seat we couldn’t find. Not only did he go above and beyond cleaning the car, he also took out the seat and dug through the carpet, wires and extras in the way and found my ring. I am forever grateful and highly recommend having Tony take care of your needs.'),
     ("James Babcock", "Truck",
-     "Tony took care of my Frontier King Cab carpet that I accidentally fed some "
-     "Irish Stew from Cincinnati. Excellent results and he was very professional, "
-     "courteous, and efficient at getting it done. Also detailed the dash and vents "
-     "that I had neglected for a while. Hard to find conscientious young "
-     "entrepreneurs that get the job done, show up when they say, and go above and "
-     "beyond. Highly recommend giving him a chance to literally shine!"),
+     "Tony took care of my Frontier King Cab carpet that I accidentally fed some Irish Stew from Cincinnati. Excellent results and he was very professional, courteous, and efficient at getting it done. Also detailed the dash and vents that I had neglected for a while. I wish I had taken some after photos. (may he'll post some he took) Hard to find conscientious young entrepreneurs that get the job done, show up when they say, and go above and beyond. Highly recommend giving him a chance to literally shine ! Note: I pulled the seats for another project at the same time)"),
     ("Stephanie Slogar", "",
      "Tony did a great job! Super happy with the whole process. Tony is super nice "
      "and thorough. Easy and accomodating scheduling. Definitely would highly "
