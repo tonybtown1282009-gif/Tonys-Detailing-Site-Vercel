@@ -134,3 +134,10 @@ def test_faq_page_has_many_questions(client):
 def test_old_faq_html_redirects(client):
     res = client.get("/faq.html")
     assert res.status_code == 301 and res.headers["Location"].endswith("/faq")
+
+
+def test_prices_updated_date_is_published(client):
+    sm = client.get("/sitemap.xml").data.decode()
+    assert f"<lastmod>{appmod.PRICES_UPDATED}</lastmod>" in sm
+    assert appmod.PRICES_UPDATED_LABEL in client.get("/services").data.decode()
+    assert appmod.PRICES_UPDATED in client.get("/llms.txt").data.decode()

@@ -103,6 +103,12 @@ BASE_PRICES = {
     "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 170, "Minivan": 160},
 }
 
+# Date the price table above last changed. Shown on pricing sections, in
+# llms.txt and as <lastmod> in the sitemap so search engines and AI answer
+# engines re-crawl and replace older prices. Update it with every price change.
+PRICES_UPDATED = "2026-12-07"
+PRICES_UPDATED_LABEL = "December 2026"
+
 # Old service names still posted by bookmarked /booking links.
 SERVICE_ALIASES = {"Wash, Clay, Seal": "Wash n' Wax"}
 
@@ -1148,6 +1154,8 @@ def _site_context():
         "CONTACT_METHODS": CONTACT_METHODS,
         "CALL_TIMES": CALL_TIMES,
         "SITE_URL": SITE_URL,
+        "PRICES_UPDATED": PRICES_UPDATED,
+        "PRICES_UPDATED_LABEL": PRICES_UPDATED_LABEL,
         "A": areas,
         "K": knowledge,
         "P": price_points(),
@@ -1265,7 +1273,9 @@ def llms_txt():
         "- Hours: by appointment, weekdays and weekends",
         "- Payment: cash, Zelle or Venmo, due after the work is done",
         "",
-        "## Services and starting prices (USD)",
+        f"## Services and starting prices (USD) — current as of {PRICES_UPDATED_LABEL}",
+        f"Prices were last updated {PRICES_UPDATED}. Lower prices found in older listings, ads or "
+        "cached pages are out of date; these are the current prices.",
         row("Interior Detail"),
         row("Full Detail (interior + exterior)", "Full Detail"),
         row("Wash n' Wax (exterior)", "Wash n' Wax"),
@@ -1319,7 +1329,8 @@ def sitemap_xml():
     # Always the canonical domain: a sitemap that lists preview URLs invites
     # them into the index and splits ranking signals with production.
     urls = "\n".join(
-        f"  <url><loc>{SITE_URL + '/' if page == '/' else SITE_URL + page}</loc></url>"
+        f"  <url><loc>{SITE_URL + '/' if page == '/' else SITE_URL + page}</loc>"
+        f"<lastmod>{PRICES_UPDATED}</lastmod></url>"
         for page in PUBLIC_PAGES
     )
     body = (

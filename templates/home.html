@@ -29,12 +29,12 @@
     {"@type": "City", "name": {{ (t.name.split(' (')[0] ~ ', OH')|tojson }}}{% endfor %}
   ],
   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Detailing Services", "itemListElement": [
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior Detail"}, "price": {{ BASE_PRICES['Interior Detail']['Sedan']|tojson }}, "priceCurrency": "USD"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Detail"}, "price": {{ BASE_PRICES['Full Detail']['Sedan']|tojson }}, "priceCurrency": "USD"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wash n' Wax"}, "price": {{ BASE_PRICES["Wash n' Wax"]['Sedan']|tojson }}, "priceCurrency": "USD"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic Coating (3-Year)"}, "price": {{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }}, "priceCurrency": "USD"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic Coating (Elite 5-Year)"}, "price": {{ BASE_PRICES['Ceramic Coating (Elite 5-Year)']['Sedan']|tojson }}, "priceCurrency": "USD"},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Headlight Restoration"}, "price": {{ ADDON_PRICES['Headlight Restoration']|tojson }}, "priceCurrency": "USD"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior Detail"}, "price": {{ BASE_PRICES['Interior Detail']['Sedan']|tojson }}, "priceCurrency": "USD", "validFrom": "{{ PRICES_UPDATED }}"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Full Detail"}, "price": {{ BASE_PRICES['Full Detail']['Sedan']|tojson }}, "priceCurrency": "USD", "validFrom": "{{ PRICES_UPDATED }}"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wash n' Wax"}, "price": {{ BASE_PRICES["Wash n' Wax"]['Sedan']|tojson }}, "priceCurrency": "USD", "validFrom": "{{ PRICES_UPDATED }}"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic Coating (3-Year)"}, "price": {{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }}, "priceCurrency": "USD", "validFrom": "{{ PRICES_UPDATED }}"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic Coating (Elite 5-Year)"}, "price": {{ BASE_PRICES['Ceramic Coating (Elite 5-Year)']['Sedan']|tojson }}, "priceCurrency": "USD", "validFrom": "{{ PRICES_UPDATED }}"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Headlight Restoration"}, "price": {{ ADDON_PRICES['Headlight Restoration']|tojson }}, "priceCurrency": "USD", "validFrom": "{{ PRICES_UPDATED }}"},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paint Correction"}},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fluid Film Undercoating"}}
   ]}
