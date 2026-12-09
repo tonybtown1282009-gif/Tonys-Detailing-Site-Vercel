@@ -19,12 +19,12 @@ def faq_groups(p):
              f"At Tony's Detailing, an Interior Detail starts at {p['interior']} for a sedan "
              f"({p['interior_suv']} SUV, {p['interior_truck']} truck), a Full Detail at {p['full']} "
              f"({p['full_suv']} SUV, {p['full_truck']} truck), and a Wash n' Wax at {p['wash']}. "
-             f"Ceramic coating starts at {p['ceramic']} and headlight restoration is {p['headlight']} flat."),
+             f"Ceramic coating starts at {p['ceramic']} and headlight restoration starts at {p['headlight']}."),
             ("What's the difference between an Interior Detail and a Full Detail?",
              "An Interior Detail is the inside only: full vacuum of seats, floors and trunk, surface "
              "and console wipe-down, interior glass, vent cleaning and a deodorizing finish. "
              "A Full Detail is everything in the Interior Detail plus a full exterior wash, wheels, "
-             "glass and a protection coat. For most people the Full Detail is the better value."),
+             "glass and a protection coat. Most people book the Full Detail."),
             ("Why might there be an upcharge?",
              f"Base prices assume normal wear. Heavy pet hair (about {p['pet_hair']}), heavy staining "
              f"(about {p['staining']}), smoke or odor (about {p['smoke']}) and excessive debris take "
@@ -110,7 +110,8 @@ def faq_groups(p):
              "It removes swirl marks, light scratches and oxidation by leveling the clear coat. "
              "Scratches deep enough to catch a fingernail usually can't be polished out completely."),
             ("How much is headlight restoration?",
-             f"{p['headlight']} flat per set, any vehicle, either on its own or added to a detail."),
+             f"It starts at {p['headlight']} per set, on its own or added to a detail. Some lenses take "
+             "much longer to restore (GMC headlights are a common example), so those are quoted higher."),
         ]),
         ("Winter & Undercoating", [
             ("What is Fluid Film undercoating?",
@@ -157,7 +158,7 @@ GUIDES = [
                 "{interior_truck} for a large SUV or truck. A Full Detail, inside and out, starts at "
                 "{full}, {full_suv} and {full_truck}. A Wash n' Wax (exterior only) starts at {wash}.",
                 "Ceramic coating starts at {ceramic} for the 3-Year package and {ceramic5} for the "
-                "Elite 5-Year. Headlight restoration is {headlight} flat. Paint correction and "
+                "Elite 5-Year. Headlight restoration starts at {headlight}. Paint correction and "
                 "undercoating are quoted after we see the vehicle.",
                 "For comparison, an established Mentor detailing shop lists full details at "
                 "$275–$350, so mobile service doesn't have to cost more than a shop.",

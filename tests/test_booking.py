@@ -61,8 +61,8 @@ def test_parse_num_vehicles(raw, expected):
 # ──────────────────────────────────────────────────────────────────────────
 def test_base_price_matrix():
     expected = {
-        "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 180, "Minivan": 165},
-        "Interior Detail": {"Sedan": 149, "SUV/Crossover": 169, "Large SUV/Truck": 179, "Minivan": 179},
+        "Wash n' Wax": {"Sedan": 100, "SUV/Crossover": 100, "Large SUV/Truck": 100, "Minivan": 100},
+        "Interior Detail": {"Sedan": 149, "SUV/Crossover": 179, "Large SUV/Truck": 199, "Minivan": 179},
         "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Large SUV/Truck": 299, "Minivan": 299},
         "Ceramic Coating (3-Year)": {
             "Sedan": 799.99, "SUV/Crossover": 849.99, "Large SUV/Truck": 1049.99, "Minivan": 949.99,
@@ -175,22 +175,22 @@ def test_two_vehicles_multi_discount():
 
 
 def test_three_plus_prices_second_vehicle_twice():
-    # v1 Full SUV 279 + v2 Wash/Clay/Seal Sedan 140 x 2 = 559, less 10% = 503.1
+    # v1 Full SUV 279 + v2 Wash n' Wax Sedan 100 x 2 = 479, less 10% = 431.1
     total, summary = appmod.calculate_estimate(
         "3+", "", veh("Full Detail", "SUV/Crossover"), veh("Wash n' Wax", "Sedan")
     )
-    assert total == 503.1
+    assert total == 431.1
     assert "Multi-vehicle 10%" in summary
 
 
 def test_referral_eligible_via_second_vehicle():
-    # v1 Wash/Clay/Seal Sedan 140 (not eligible) + v2 Full Sedan 249 (eligible) = 389
-    # multi 38.9, referral 35 => 389 - 73.9 = 315.1
+    # v1 Wash/Clay/Seal Sedan 100 (not eligible) + v2 Full Sedan 249 (eligible) = 349
+    # multi 34.9, referral 35 => 349 - 69.9 = 279.1
     total, summary = appmod.calculate_estimate(
         "2", "Bob", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Sedan")
     )
-    assert total == 315.1
-    assert "Multi-vehicle 10% (-$38.90)" in summary
+    assert total == 279.1
+    assert "Multi-vehicle 10% (-$34.90)" in summary
     assert "Referral (-$35.00)" in summary
 
 
@@ -214,7 +214,7 @@ def test_second_vehicle_ignored_when_count_one():
     total, summary = appmod.calculate_estimate(
         "1", "", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Large SUV/Truck")
     )
-    assert total == 140
+    assert total == 100
     assert summary == "None"
 
 
@@ -317,7 +317,7 @@ def test_book_endpoint_clears_v2_when_single(client):
     conn.close()
     assert row["vehicle_type_2"] == ""
     assert row["service_2"] == ""
-    assert row["total_estimate"] == 140  # only vehicle 1 counted
+    assert row["total_estimate"] == 100  # only vehicle 1 counted
 
 
 def test_book_endpoint_maintenance_plan_with_travel_fee(client):
@@ -802,7 +802,7 @@ def test_area_page_pricing_matches_homepage_table(client):
         return [c.strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", body, re.S)]
 
     home = base_rows(client.get("/services").data.decode("utf-8"))
-    assert home[0] == "Wash n&#39; Wax" and "$140" in home
+    assert home[0] == "Wash n&#39; Wax" and "$100" in home
     for slug in appmod.AREA_PAGES:
         page = base_rows(client.get(f"/{slug}").data.decode("utf-8"))
         assert page == home, f"{slug} pricing differs from the /services table"

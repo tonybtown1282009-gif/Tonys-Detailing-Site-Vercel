@@ -258,15 +258,15 @@ SERVICES = [
         "image_alt": "Clear headlight after restoration",
         "short": "Foggy, yellowed headlights restored to clear — standalone or as "
                  "an add-on.",
-        "title": "Headlight Restoration in Chardon & Northeast Ohio — Flat Rate",
-        "meta": "Foggy, yellowed headlights restored to clear. Flat rate per set, "
+        "title": "Headlight Restoration in Chardon & Northeast Ohio — From $100",
+        "meta": "Foggy, yellowed headlights restored to clear. Starting at $100 per set, "
                 "standalone or added to any detail. Mobile service in NE Ohio.",
         "intro": "Foggy, yellowed headlights restored to clear — improving "
                  "nighttime visibility and giving your vehicle a sharper, more "
                  "finished look.",
         "included": [
             "Removes yellowing & haze from foggy lenses",
-            "Flat rate per set, any vehicle",
+            "Starts at $100 per set — some lenses, like GMC, take longer and are quoted higher",
             "Standalone or added to any detail",
         ],
         "before_after": True,
