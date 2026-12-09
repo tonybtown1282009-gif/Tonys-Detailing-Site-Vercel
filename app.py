@@ -82,8 +82,8 @@ RESEND_FROM = os.environ.get("RESEND_FROM", "Tony's Detailing <onboarding@resend
 VEHICLE_TYPES = ["Sedan", "SUV/Crossover", "Large SUV/Truck", "Minivan"]
 
 BASE_PRICES = {
-    "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 180, "Minivan": 165},
-    "Interior Detail": {"Sedan": 149, "SUV/Crossover": 169, "Large SUV/Truck": 179, "Minivan": 179},
+    "Wash n' Wax": {"Sedan": 100, "SUV/Crossover": 100, "Large SUV/Truck": 100, "Minivan": 100},
+    "Interior Detail": {"Sedan": 149, "SUV/Crossover": 179, "Large SUV/Truck": 199, "Minivan": 179},
     "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Large SUV/Truck": 299, "Minivan": 299},
     # Ceramic coatings, priced by size like everything else. Both the 3-Year
     # and Elite run the full process (bug and
@@ -106,7 +106,7 @@ BASE_PRICES = {
 # Date the price table above last changed. Shown on pricing sections, in
 # llms.txt and as <lastmod> in the sitemap so search engines and AI answer
 # engines re-crawl and replace older prices. Update it with every price change.
-PRICES_UPDATED = "2026-12-07"
+PRICES_UPDATED = "2026-12-09"
 PRICES_UPDATED_LABEL = "December 2026"
 
 # Old service names still posted by bookmarked /booking links.
@@ -128,7 +128,7 @@ CLAY_PRICES = {"Sedan": 60, "SUV/Crossover": 70, "Large SUV/Truck": 80, "Minivan
 ADDON_PRICES = {
     "Leather Conditioning": 40,
     "Odor Eliminator": 50,  # mid-point of the advertised $40–$75 range
-    "Headlight Restoration": 100,  # flat rate, any vehicle size
+    "Headlight Restoration": 100,  # starting price; some lenses (e.g. GMC) quoted higher
     # Ceramic coating add-ons, flat rate by coating durability.
     "Wheel Face Coating (3-Year)": 250,
     "Wheel Face Coating (5-Year)": 300,
@@ -699,7 +699,7 @@ def quote_estimate(services, size, ceramic_package):
                     f" / Elite {_price_text('Ceramic Coating (Elite 5-Year)', size)}"
                 )
         elif svc == "Headlight Restoration":
-            lines.append(f"{svc}: {_money(ADDON_PRICES['Headlight Restoration'])} flat")
+            lines.append(f"{svc}: from {_money(ADDON_PRICES['Headlight Restoration'])} (some lenses quoted higher)")
         elif svc == "Paint Correction":
             lines.append(f"{svc}: quoted after inspection")
         elif svc == "Undercoating":
@@ -1281,7 +1281,7 @@ def llms_txt():
         row("Wash n' Wax (exterior)", "Wash n' Wax"),
         row("Ceramic Coating, 3-Year", "Ceramic Coating (3-Year)"),
         row("Ceramic Coating, Elite 5-Year", "Ceramic Coating (Elite 5-Year)"),
-        f"- Headlight Restoration: {_money(ADDON_PRICES['Headlight Restoration'])} flat per set",
+        f"- Headlight Restoration: starts at {_money(ADDON_PRICES['Headlight Restoration'])} per set; some lenses (GMC, for example) are quoted higher",
         "- Paint Correction (one-step and multi-step): quoted after inspection",
         "- Fluid Film Undercoating (rust protection, applied on a lift at the shop): quoted by vehicle size",
         f"- Add-ons: clay & iron decontamination {_money(CLAY_PRICES['Sedan'])}–{_money(CLAY_PRICES['Large SUV/Truck'])}, "

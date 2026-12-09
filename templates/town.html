@@ -59,7 +59,7 @@
         <li>{{ icon('check') }}<span><a href="/interior-detailing"><b>Interior Detail</b></a> — full vacuum, every surface, glass and vents, from {{ prices.interior }}.</span></li>
         {% if not ('estate' in tags or 'lake' in tags) %}<li>{{ icon('check') }}<span><a href="/ceramic-coating"><b>Ceramic Coating</b></a> — long-term paint protection, from {{ prices.ceramic }}.</span></li>{% endif %}
         <li>{{ icon('check') }}<span><a href="/paint-correction"><b>Paint Correction</b></a> — removes swirls, light scratches and oxidation.</span></li>
-        <li>{{ icon('check') }}<span><a href="/headlight-restoration"><b>Headlight Restoration</b></a> — {{ money(ADDON_PRICES['Headlight Restoration']) }} flat per set.</span></li>
+        <li>{{ icon('check') }}<span><a href="/headlight-restoration"><b>Headlight Restoration</b></a> — starting at {{ money(ADDON_PRICES['Headlight Restoration']) }} per set.</span></li>
         {% if not ('snowbelt' in tags or 'rural' in tags) %}<li>{{ icon('check') }}<span><a href="/undercoating"><b>Fluid Film Undercoating</b></a> — road salt protection for the underbody.</span></li>{% endif %}
         {% if 'boats' in tags %}<li>{{ icon('check') }}<span><a href="/boat-detailing"><b>Boat Detailing</b></a> — before launch or at haul-out.</span></li>{% endif %}
       </ul>
