@@ -76,41 +76,44 @@ RESEND_FROM = os.environ.get("RESEND_FROM", "Tony's Detailing <onboarding@resend
 
 # ──────────────────────────────────────────────────────────────────────────
 #  Pricing (server-side, authoritative)
-#  Mirrors the public pricing table on the site. Minivan is priced between
-#  SUV and Large SUV/Truck.
+#  Mirrors the public pricing table on the site. Four sizes: Sedan, SUV,
+#  Truck, and Large SUV/Minivan (Tahoe, Suburban, minivans) as the top tier.
 # ──────────────────────────────────────────────────────────────────────────
-VEHICLE_TYPES = ["Sedan", "SUV/Crossover", "Large SUV/Truck", "Minivan"]
+VEHICLE_TYPES = ["Sedan", "SUV/Crossover", "Truck", "Large SUV/Minivan"]
 
 BASE_PRICES = {
-    "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 180, "Minivan": 165},
-    "Interior Detail": {"Sedan": 149, "SUV/Crossover": 169, "Large SUV/Truck": 179, "Minivan": 179},
-    "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Large SUV/Truck": 299, "Minivan": 299},
+    "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 180, "Large SUV/Minivan": 180},
+    "Interior Detail": {"Sedan": 189, "SUV/Crossover": 219, "Truck": 239, "Large SUV/Minivan": 269},
+    "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Truck": 299, "Large SUV/Minivan": 329},
     # Ceramic coatings, priced by size like everything else. Both the 3-Year
     # and Elite run the full process (bug and
     # clay decon, IPA wipe down, single-stage enhancement polish) and take about
     # six hours. No tier includes multi-stage paint correction.
     "Ceramic Coating (3-Year)": {
-        "Sedan": 799.99, "SUV/Crossover": 849.99, "Large SUV/Truck": 1049.99, "Minivan": 949.99,
+        "Sedan": 799.99, "SUV/Crossover": 849.99, "Truck": 1049.99, "Large SUV/Minivan": 1049.99,
     },
     "Ceramic Coating (Elite 5-Year)": {
-        "Sedan": 1099.99, "SUV/Crossover": 1149.99, "Large SUV/Truck": 1349.99, "Minivan": 1249.99,
+        "Sedan": 1099.99, "SUV/Crossover": 1149.99, "Truck": 1349.99, "Large SUV/Minivan": 1349.99,
     },
     # Maintenance plan visits — recurring upkeep between full details, separate
     # from the one-time tiers above. Lighter scope (see MAINTENANCE_SCOPE_NOTE),
-    # so priced lower than a Wash, Clay, Seal at the same size. Minivan is
-    # interpolated between SUV and Large SUV/Truck, matching the other rows.
-    "Monthly Maintenance Visit": {"Sedan": 150, "SUV/Crossover": 160, "Large SUV/Truck": 180, "Minivan": 170},
-    "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 170, "Minivan": 160},
+    # so priced lower than a Wash, Clay, Seal at the same size. Large SUV/Minivan
+    # matches Truck.
+    "Monthly Maintenance Visit": {"Sedan": 150, "SUV/Crossover": 160, "Truck": 180, "Large SUV/Minivan": 180},
+    "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 170, "Large SUV/Minivan": 170},
 }
 
 # Date the price table above last changed. Shown on pricing sections, in
 # llms.txt and as <lastmod> in the sitemap so search engines and AI answer
 # engines re-crawl and replace older prices. Update it with every price change.
-PRICES_UPDATED = "2026-12-07"
+PRICES_UPDATED = "2026-12-12"
 PRICES_UPDATED_LABEL = "December 2026"
 
 # Old service names still posted by bookmarked /booking links.
 SERVICE_ALIASES = {"Wash, Clay, Seal": "Wash n' Wax"}
+
+# Old vehicle size names still posted by bookmarked /booking links.
+VEHICLE_ALIASES = {"Large SUV/Truck": "Truck", "Minivan": "Large SUV/Minivan"}
 
 MAINTENANCE_SERVICES = {"Monthly Maintenance Visit", "Biweekly Maintenance Visit"}
 MAINTENANCE_SCOPE_NOTE = (
@@ -124,7 +127,7 @@ MAINTENANCE_SCOPE_NOTE = (
 TRAVEL_FEE = 15
 
 # Add-on pricing. Clay & Iron Decontamination scales with vehicle size.
-CLAY_PRICES = {"Sedan": 60, "SUV/Crossover": 70, "Large SUV/Truck": 80, "Minivan": 70}
+CLAY_PRICES = {"Sedan": 60, "SUV/Crossover": 70, "Truck": 80, "Large SUV/Minivan": 80}
 ADDON_PRICES = {
     "Leather Conditioning": 40,
     "Odor Eliminator": 50,  # mid-point of the advertised $40–$75 range
@@ -223,6 +226,7 @@ def parse_num_vehicles(raw):
 
 def vehicle_cost(service, vehicle_type, addons, upcharges):
     """Price a single vehicle: base (by service + size) + add-ons + upcharges."""
+    vehicle_type = VEHICLE_ALIASES.get(vehicle_type, vehicle_type)
     vehicle = vehicle_type if vehicle_type in VEHICLE_TYPES else "Sedan"
     service = SERVICE_ALIASES.get(service, service)
     base = BASE_PRICES.get(service, {}).get(vehicle, 0)
@@ -749,7 +753,7 @@ def parse_quote(form):
         "vehicle_year": _clean(form.get("vehicle_year"), limit=4),
         "vehicle_make": _clean(form.get("vehicle_make"), limit=40),
         "vehicle_model": _clean(form.get("vehicle_model"), limit=60),
-        "vehicle_size": _clean(form.get("vehicle_size"), VEHICLE_TYPES),
+        "vehicle_size": _clean(VEHICLE_ALIASES.get(form.get("vehicle_size"), form.get("vehicle_size")), VEHICLE_TYPES),
         "zip": _re.sub(r"\D", "", form.get("zip") or "")[:5],
         "services": services,
         "ceramic_package": _clean(form.get("ceramic_package"), CERAMIC_PACKAGES)
@@ -1107,10 +1111,10 @@ def price_points():
     return {
         "interior": _money(bp["Interior Detail"]["Sedan"]),
         "interior_suv": _money(bp["Interior Detail"]["SUV/Crossover"]),
-        "interior_truck": _money(bp["Interior Detail"]["Large SUV/Truck"]),
+        "interior_truck": _money(bp["Interior Detail"]["Truck"]),
         "full": _money(bp["Full Detail"]["Sedan"]),
         "full_suv": _money(bp["Full Detail"]["SUV/Crossover"]),
-        "full_truck": _money(bp["Full Detail"]["Large SUV/Truck"]),
+        "full_truck": _money(bp["Full Detail"]["Truck"]),
         "wash": _money(bp["Wash n' Wax"]["Sedan"]),
         "ceramic": _money(bp["Ceramic Coating (3-Year)"]["Sedan"]),
         "ceramic5": _money(bp["Ceramic Coating (Elite 5-Year)"]["Sedan"]),
@@ -1249,7 +1253,7 @@ def llms_txt():
     def row(name, key=None):
         r = p[key or name]
         return (f"- {name}: {_money(r['Sedan'])} sedan / {_money(r['SUV/Crossover'])} SUV or crossover / "
-                f"{_money(r['Large SUV/Truck'])} large SUV or truck / {_money(r['Minivan'])} minivan")
+                f"{_money(r['Truck'])} truck / {_money(r['Large SUV/Minivan'])} large SUV or minivan")
 
     shop = areas.shop_line()
     lines = [
@@ -1284,7 +1288,7 @@ def llms_txt():
         f"- Headlight Restoration: {_money(ADDON_PRICES['Headlight Restoration'])} flat per set",
         "- Paint Correction (one-step and multi-step): quoted after inspection",
         "- Fluid Film Undercoating (rust protection, applied on a lift at the shop): quoted by vehicle size",
-        f"- Add-ons: clay & iron decontamination {_money(CLAY_PRICES['Sedan'])}–{_money(CLAY_PRICES['Large SUV/Truck'])}, "
+        f"- Add-ons: clay & iron decontamination {_money(CLAY_PRICES['Sedan'])}–{_money(CLAY_PRICES['Truck'])}, "
         f"leather conditioning {_money(ADDON_PRICES['Leather Conditioning'])}, odor treatment quoted by severity",
         "- RV and boat detailing: quoted by size and condition",
         "- Condition upcharges (heavy pet hair, stains, odor) are confirmed before work starts.",
