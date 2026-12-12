@@ -485,8 +485,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <option value="">Select type&hellip;</option>
                 <option value="Sedan">Sedan</option>
                 <option value="SUV/Crossover">SUV / Crossover</option>
-                <option value="Large SUV/Truck">Large SUV / Truck</option>
-                <option value="Minivan">Minivan</option>
+                <option value="Truck">Truck</option>
+                <option value="Large SUV/Minivan">Large SUV / Minivan</option>
               </select>
             </div>
             <div class="field">
@@ -502,8 +502,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <select id="service" name="service" required>
                 <option value="">Select a service&hellip;</option>
                 <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($140&ndash;$180)</option>
-                <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($149&ndash;$179)</option>
-                <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$299)</option>
+                <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($189&ndash;$269)</option>
+                <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$329)</option>
                 <optgroup label="Ceramic Coating">
                   <option value="Ceramic Coating (3-Year)" data-service="Ceramic Coating (3-Year)">Ceramic Coating (3-Year) ($799.99&ndash;$1,049.99)</option>
                   <option value="Ceramic Coating (Elite 5-Year)" data-service="Ceramic Coating (Elite 5-Year)">Ceramic Coating (Elite 5-Year) ($1,099.99&ndash;$1,349.99)</option>
@@ -554,8 +554,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <option value="">Select type&hellip;</option>
                     <option value="Sedan">Sedan</option>
                     <option value="SUV/Crossover">SUV / Crossover</option>
-                    <option value="Large SUV/Truck">Large SUV / Truck</option>
-                    <option value="Minivan">Minivan</option>
+                    <option value="Truck">Truck</option>
+                    <option value="Large SUV/Minivan">Large SUV / Minivan</option>
                   </select>
                 </div>
                 <div class="field">
@@ -563,8 +563,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <select id="service_2" name="service_2">
                     <option value="">Select a service&hellip;</option>
                     <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($140&ndash;$180)</option>
-                    <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($149&ndash;$179)</option>
-                    <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$299)</option>
+                    <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($189&ndash;$269)</option>
+                    <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$329)</option>
                     <optgroup label="Ceramic Coating">
                       <option value="Ceramic Coating (3-Year)" data-service="Ceramic Coating (3-Year)">Ceramic Coating (3-Year) ($799.99&ndash;$1,049.99)</option>
                       <option value="Ceramic Coating (Elite 5-Year)" data-service="Ceramic Coating (Elite 5-Year)">Ceramic Coating (Elite 5-Year) ($1,099.99&ndash;$1,349.99)</option>
@@ -679,13 +679,13 @@ const money = n => '$' + n.toLocaleString('en-US', {
   minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2
 });
 const PRICES = {
-  "Wash n' Wax": {"Sedan":140,"SUV/Crossover":150,"Large SUV/Truck":180,"Minivan":165},
-  "Interior Detail": {"Sedan":149,"SUV/Crossover":169,"Large SUV/Truck":179,"Minivan":179},
-  "Full Detail":     {"Sedan":249,"SUV/Crossover":279,"Large SUV/Truck":299,"Minivan":299},
-  "Ceramic Coating (3-Year)": {"Sedan":799.99,"SUV/Crossover":849.99,"Large SUV/Truck":1049.99,"Minivan":949.99},
-  "Ceramic Coating (Elite 5-Year)": {"Sedan":1099.99,"SUV/Crossover":1149.99,"Large SUV/Truck":1349.99,"Minivan":1249.99},
-  "Monthly Maintenance Visit": {"Sedan":150,"SUV/Crossover":160,"Large SUV/Truck":180,"Minivan":170},
-  "Biweekly Maintenance Visit": {"Sedan":140,"SUV/Crossover":150,"Large SUV/Truck":170,"Minivan":160}
+  "Wash n' Wax": {"Sedan":140,"SUV/Crossover":150,"Truck":180,"Large SUV/Minivan":180},
+  "Interior Detail": {"Sedan":189,"SUV/Crossover":219,"Truck":239,"Large SUV/Minivan":269},
+  "Full Detail":     {"Sedan":249,"SUV/Crossover":279,"Truck":299,"Large SUV/Minivan":329},
+  "Ceramic Coating (3-Year)": {"Sedan":799.99,"SUV/Crossover":849.99,"Truck":1049.99,"Large SUV/Minivan":1049.99},
+  "Ceramic Coating (Elite 5-Year)": {"Sedan":1099.99,"SUV/Crossover":1149.99,"Truck":1349.99,"Large SUV/Minivan":1349.99},
+  "Monthly Maintenance Visit": {"Sedan":150,"SUV/Crossover":160,"Truck":180,"Large SUV/Minivan":180},
+  "Biweekly Maintenance Visit": {"Sedan":140,"SUV/Crossover":150,"Truck":170,"Large SUV/Minivan":170}
 };
 function refreshPrices(vehicleSel, serviceSel){
   const veh = vehicleSel.value;

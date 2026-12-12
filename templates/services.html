@@ -3,7 +3,7 @@
 {% block title %}Services & Pricing | Tony's Detailing — Mobile Detailing in NE Ohio{% endblock %}
 {% block description %}Mobile detailing services and pricing: Full Detail, Interior, Wash n' Wax, Paint Correction, Ceramic Coating and Headlight Restoration. Priced by vehicle size.{% endblock %}
 {% block content %}
-{% set cols = [('Sedan','Sedan'),('SUV/Crossover','SUV / Crossover'),('Large SUV/Truck','Lg. SUV / Truck'),('Minivan','Minivan')] %}
+{% set cols = [('Sedan','Sedan'),('SUV/Crossover','SUV / Crossover'),('Truck','Truck'),('Large SUV/Minivan','Large SUV/Minivan')] %}
 <section class="phero">
   <div class="wrap">
     <span class="eyebrow">Services &amp; Pricing</span>
@@ -47,7 +47,7 @@
         <h3>Add-Ons</h3>
         <ul class="addon-list">
           <li><span><b>Leather Conditioning</b><small>{{ c.ADDON_COPY['Leather Conditioning'] }}</small></span><span class="p">+{{ money(ADDON_PRICES['Leather Conditioning']) }} flat</span></li>
-          <li><span><b>Clay &amp; Iron Decontamination</b><small>Sedan +{{ money(CLAY_PRICES['Sedan']) }} / SUV +{{ money(CLAY_PRICES['SUV/Crossover']) }} / Truck +{{ money(CLAY_PRICES['Large SUV/Truck']) }}</small></span><span class="p">+{{ money(CLAY_PRICES['Sedan']) }}–{{ money(CLAY_PRICES['Large SUV/Truck']) }}</span></li>
+          <li><span><b>Clay &amp; Iron Decontamination</b><small>Sedan +{{ money(CLAY_PRICES['Sedan']) }} / SUV +{{ money(CLAY_PRICES['SUV/Crossover']) }} / Truck +{{ money(CLAY_PRICES['Truck']) }}</small></span><span class="p">+{{ money(CLAY_PRICES['Sedan']) }}–{{ money(CLAY_PRICES['Truck']) }}</span></li>
           <li><span><b>Odor Eliminator</b><small>{{ c.ADDON_COPY['Odor Eliminator'] }}</small></span><span class="p">+$40–$75</span></li>
           <li><span><b>Headlight Restoration</b><small>Flat rate, any vehicle</small></span><span class="p">{{ money(ADDON_PRICES['Headlight Restoration']) }} flat</span></li>
           <li><span><b>Wheel Face Coating</b><small>3-Year {{ money(ADDON_PRICES['Wheel Face Coating (3-Year)']) }} / 5-Year {{ money(ADDON_PRICES['Wheel Face Coating (5-Year)']) }}</small></span><span class="p">+{{ money(ADDON_PRICES['Wheel Face Coating (3-Year)']) }}–{{ money(ADDON_PRICES['Wheel Face Coating (5-Year)']) }}</span></li>

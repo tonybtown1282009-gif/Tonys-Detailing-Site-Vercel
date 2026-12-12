@@ -61,17 +61,17 @@ def test_parse_num_vehicles(raw, expected):
 # ──────────────────────────────────────────────────────────────────────────
 def test_base_price_matrix():
     expected = {
-        "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 180, "Minivan": 165},
-        "Interior Detail": {"Sedan": 149, "SUV/Crossover": 169, "Large SUV/Truck": 179, "Minivan": 179},
-        "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Large SUV/Truck": 299, "Minivan": 299},
+        "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 180, "Large SUV/Minivan": 180},
+        "Interior Detail": {"Sedan": 189, "SUV/Crossover": 219, "Truck": 239, "Large SUV/Minivan": 269},
+        "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Truck": 299, "Large SUV/Minivan": 329},
         "Ceramic Coating (3-Year)": {
-            "Sedan": 799.99, "SUV/Crossover": 849.99, "Large SUV/Truck": 1049.99, "Minivan": 949.99,
+            "Sedan": 799.99, "SUV/Crossover": 849.99, "Truck": 1049.99, "Large SUV/Minivan": 1049.99,
         },
         "Ceramic Coating (Elite 5-Year)": {
-            "Sedan": 1099.99, "SUV/Crossover": 1149.99, "Large SUV/Truck": 1349.99, "Minivan": 1249.99,
+            "Sedan": 1099.99, "SUV/Crossover": 1149.99, "Truck": 1349.99, "Large SUV/Minivan": 1349.99,
         },
-        "Monthly Maintenance Visit": {"Sedan": 150, "SUV/Crossover": 160, "Large SUV/Truck": 180, "Minivan": 170},
-        "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 170, "Minivan": 160},
+        "Monthly Maintenance Visit": {"Sedan": 150, "SUV/Crossover": 160, "Truck": 180, "Large SUV/Minivan": 180},
+        "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 170, "Large SUV/Minivan": 170},
     }
     assert appmod.BASE_PRICES == expected
     for service, by_vehicle in expected.items():
@@ -84,7 +84,7 @@ def test_leather_addon_flat():
 
 
 def test_clay_iron_addon_scales_with_vehicle():
-    expected = {"Sedan": 60, "SUV/Crossover": 70, "Large SUV/Truck": 80, "Minivan": 70}
+    expected = {"Sedan": 60, "SUV/Crossover": 70, "Truck": 80, "Large SUV/Minivan": 80}
     for vehicle, clay in expected.items():
         base = appmod.BASE_PRICES["Wash n' Wax"][vehicle]
         cost = appmod.vehicle_cost("Wash n' Wax", vehicle, ["Clay & Iron Decontamination"], [])
@@ -100,7 +100,7 @@ def test_headlight_addon_flat_any_size():
 
 def test_ceramic_tiers_priced_by_size():
     assert appmod.vehicle_cost("Ceramic Coating (3-Year)", "SUV/Crossover", [], []) == 849.99
-    assert appmod.vehicle_cost("Ceramic Coating (Elite 5-Year)", "Large SUV/Truck", [], []) == 1349.99
+    assert appmod.vehicle_cost("Ceramic Coating (Elite 5-Year)", "Truck", [], []) == 1349.99
 
 
 def test_coating_addon_prices():
@@ -112,7 +112,7 @@ def test_coating_addon_prices():
 
 
 def test_odor_addon_flat():
-    assert appmod.vehicle_cost("Interior Detail", "Sedan", ["Odor Eliminator"], []) == 149 + 50
+    assert appmod.vehicle_cost("Interior Detail", "Sedan", ["Odor Eliminator"], []) == 189 + 50
 
 
 def test_all_addons_stack():
@@ -125,12 +125,12 @@ def test_all_addons_stack():
 
 
 def test_upcharges_sum():
-    # Sedan Interior 149 + 30 + 30 + 40 + 25 = 274
+    # Sedan Interior 189 + 30 + 30 + 40 + 25 = 314
     cost = appmod.vehicle_cost(
         "Interior Detail", "Sedan", [],
         ["Pet Hair", "Heavy Staining", "Smoke/Odor", "Excessive Debris"],
     )
-    assert cost == 274
+    assert cost == 314
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -196,23 +196,23 @@ def test_referral_eligible_via_second_vehicle():
 
 def test_full_stack_two_vehicles_with_addons():
     # v1 Full SUV 279 + leather 40 + clay(SUV) 70 = 389
-    # v2 Interior Sedan 149 + pet hair 30 = 179
+    # v2 Interior Sedan 189 + pet hair 30 = 219
     # subtotal 568, multi 56.8, referral 35 => 476.2
     total, summary = appmod.calculate_estimate(
         "2", "Bob",
         veh("Full Detail", "SUV/Crossover", ["Leather Conditioning", "Clay & Iron Decontamination"]),
         veh("Interior Detail", "Sedan", [], ["Pet Hair"]),
     )
-    assert total == 476.2
-    assert "Multi-vehicle 10% (-$56.80)" in summary
+    assert total == 512.2
+    assert "Multi-vehicle 10% (-$60.80)" in summary
     assert "Referral (-$35.00)" in summary
-    assert "Total saved: $91.80" in summary
+    assert "Total saved: $95.80" in summary
 
 
 def test_second_vehicle_ignored_when_count_one():
     # num=1 should ignore the v2 dict entirely
     total, summary = appmod.calculate_estimate(
-        "1", "", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Large SUV/Truck")
+        "1", "", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Truck")
     )
     assert total == 140
     assert summary == "None"
@@ -223,8 +223,8 @@ def test_second_vehicle_ignored_when_count_one():
 # ──────────────────────────────────────────────────────────────────────────
 def test_maintenance_plan_priced_by_size():
     expected = {
-        "Monthly Maintenance Visit": {"Sedan": 150, "SUV/Crossover": 160, "Large SUV/Truck": 180, "Minivan": 170},
-        "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Large SUV/Truck": 170, "Minivan": 160},
+        "Monthly Maintenance Visit": {"Sedan": 150, "SUV/Crossover": 160, "Truck": 180, "Large SUV/Minivan": 180},
+        "Biweekly Maintenance Visit": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 170, "Large SUV/Minivan": 170},
     }
     for service, by_vehicle in expected.items():
         for vehicle, price in by_vehicle.items():
@@ -282,7 +282,7 @@ def test_book_endpoint_success_two_vehicles(client):
     assert res.status_code == 200
     data = res.get_json()
     assert data["ok"] is True
-    assert data["total_estimate"] == 476.2
+    assert data["total_estimate"] == 512.2
     assert "Referral" in data["discount_applied"]
 
 
@@ -290,27 +290,27 @@ def test_book_endpoint_persists_second_vehicle(client):
     client.post("/api/book", data={
         "name": "Carl", "phone": "2165551234", "location": "Munson",
         "num_vehicles": "2", "vehicle_type": "Sedan", "service": "Full Detail",
-        "vehicle_type_2": "Minivan", "service_2": "Interior Detail",
+        "vehicle_type_2": "Large SUV/Minivan", "service_2": "Interior Detail",
         "addons_2": ["Odor Eliminator"], "upcharges_2": ["Smoke/Odor"],
     })
     conn = appmod.get_db()
     row = conn.execute("SELECT * FROM bookings WHERE name = 'Carl'").fetchone()
     conn.close()
     assert row["location"] == "Munson"
-    assert row["vehicle_type_2"] == "Minivan"
+    assert row["vehicle_type_2"] == "Large SUV/Minivan"
     assert row["service_2"] == "Interior Detail"
     assert row["addons_2"] == "Odor Eliminator"
     assert row["upcharges_2"] == "Smoke/Odor"
-    # v1 Full Sedan 249 + v2 Interior Detail Minivan (179 + odor 50 + smoke 40 = 269)
+    # v1 Full Sedan 249 + v2 Interior Detail Large SUV/Minivan (269 + odor 50 + smoke 40 = 359)
     # subtotal 430, multi 10% 43 => 387
-    assert row["total_estimate"] == 466.2
+    assert row["total_estimate"] == 547.2
 
 
 def test_book_endpoint_clears_v2_when_single(client):
     client.post("/api/book", data={
         "name": "Solo", "phone": "111", "location": "Chardon",
         "num_vehicles": "1", "vehicle_type": "Sedan", "service": "Wash, Clay, Seal",
-        "vehicle_type_2": "Minivan", "service_2": "Full Detail",  # should be dropped
+        "vehicle_type_2": "Large SUV/Minivan", "service_2": "Full Detail",  # should be dropped
     })
     conn = appmod.get_db()
     row = conn.execute("SELECT * FROM bookings WHERE name = 'Solo'").fetchone()

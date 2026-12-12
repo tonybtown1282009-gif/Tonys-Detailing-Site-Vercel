@@ -8,7 +8,7 @@
 {"@context":"https://schema.org","@type":"Service","name":"Ceramic Coating","serviceType":"Ceramic Coating",
  "description":"3-Year and Elite 5-Year ceramic coating packages with full decontamination and polish prep, applied at your home.",
  "areaServed":["Chardon, OH","Chagrin Falls, OH","Gates Mills, OH","Hunting Valley, OH","Pepper Pike, OH","Moreland Hills, OH","Bentleyville, OH","Geauga County, OH","Lake County, OH"],
- "offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":{{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }},"highPrice":{{ BASE_PRICES['Ceramic Coating (Elite 5-Year)']['Large SUV/Truck']|tojson }}},
+ "offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":{{ BASE_PRICES['Ceramic Coating (3-Year)']['Sedan']|tojson }},"highPrice":{{ BASE_PRICES['Ceramic Coating (Elite 5-Year)']['Truck']|tojson }}},
  "provider":{"@type":"AutoWash","@id":"{{ SITE_URL }}/#business","name":"Tony's Detailing","telephone":"+12169034783"}}
 </script>
 <script type="application/ld+json">
@@ -62,7 +62,7 @@
           <tr><td>Full prep + enhancement polish</td><td data-label="3-Year">Included</td><td data-label="Elite">Included</td></tr>
           <tr><td>Follow-up wash (1 week after)</td><td data-label="3-Year">Free</td><td data-label="Elite">Free</td></tr>
           <tr><td>Time on site</td><td data-label="3-Year">About 6 hours</td><td data-label="Elite">About 6 hours</td></tr>
-          {% for size in ['Sedan','SUV/Crossover','Large SUV/Truck'] %}
+          {% for size in ['Sedan','SUV/Crossover','Truck'] %}
           <tr><td>{{ size.replace('/', ' / ') }}</td><td data-label="3-Year">{{ money(p3[size]) }}</td><td data-label="Elite">{{ money(p5[size]) }}</td></tr>
           {% endfor %}
         </tbody>

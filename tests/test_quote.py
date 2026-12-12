@@ -153,7 +153,7 @@ def test_landing_pages_noindex_and_out_of_sitemap(client):
 def test_cards_show_server_prices(client):
     html = client.get("/").data.decode()
     assert "From $799.99" in html          # ceramic 3-Year sedan
-    assert "$249 – $299" in html           # full detail sedan → large SUV/truck
+    assert "$249 – $329" in html           # full detail sedan → large SUV/minivan
     assert "Quoted after inspection" in html  # paint correction
     assert "Premium Detail" not in html
 
