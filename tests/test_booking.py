@@ -61,7 +61,7 @@ def test_parse_num_vehicles(raw, expected):
 # ──────────────────────────────────────────────────────────────────────────
 def test_base_price_matrix():
     expected = {
-        "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 180, "Large SUV/Minivan": 180},
+        "Wash n' Wax": {"Sedan": 100, "SUV/Crossover": 100, "Truck": 100, "Large SUV/Minivan": 100},
         "Interior Detail": {"Sedan": 189, "SUV/Crossover": 219, "Truck": 239, "Large SUV/Minivan": 269},
         "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Truck": 299, "Large SUV/Minivan": 329},
         "Ceramic Coating (3-Year)": {
@@ -179,7 +179,7 @@ def test_three_plus_prices_second_vehicle_twice():
     total, summary = appmod.calculate_estimate(
         "3+", "", veh("Full Detail", "SUV/Crossover"), veh("Wash n' Wax", "Sedan")
     )
-    assert total == 503.1
+    assert total == 431.1
     assert "Multi-vehicle 10%" in summary
 
 
@@ -189,8 +189,8 @@ def test_referral_eligible_via_second_vehicle():
     total, summary = appmod.calculate_estimate(
         "2", "Bob", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Sedan")
     )
-    assert total == 315.1
-    assert "Multi-vehicle 10% (-$38.90)" in summary
+    assert total == 279.1
+    assert "Multi-vehicle 10% (-$34.90)" in summary
     assert "Referral (-$35.00)" in summary
 
 
@@ -214,7 +214,7 @@ def test_second_vehicle_ignored_when_count_one():
     total, summary = appmod.calculate_estimate(
         "1", "", veh("Wash n' Wax", "Sedan"), veh("Full Detail", "Truck")
     )
-    assert total == 140
+    assert total == 100
     assert summary == "None"
 
 
@@ -317,7 +317,7 @@ def test_book_endpoint_clears_v2_when_single(client):
     conn.close()
     assert row["vehicle_type_2"] == ""
     assert row["service_2"] == ""
-    assert row["total_estimate"] == 140  # only vehicle 1 counted
+    assert row["total_estimate"] == 100  # only vehicle 1 counted
 
 
 def test_book_endpoint_maintenance_plan_with_travel_fee(client):
@@ -802,7 +802,7 @@ def test_area_page_pricing_matches_homepage_table(client):
         return [c.strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", body, re.S)]
 
     home = base_rows(client.get("/services").data.decode("utf-8"))
-    assert home[0] == "Wash n&#39; Wax" and "$140" in home
+    assert home[0] == "Wash n&#39; Wax" and "$100" in home
     for slug in appmod.AREA_PAGES:
         page = base_rows(client.get(f"/{slug}").data.decode("utf-8"))
         assert page == home, f"{slug} pricing differs from the /services table"

@@ -82,7 +82,7 @@ RESEND_FROM = os.environ.get("RESEND_FROM", "Tony's Detailing <onboarding@resend
 VEHICLE_TYPES = ["Sedan", "SUV/Crossover", "Truck", "Large SUV/Minivan"]
 
 BASE_PRICES = {
-    "Wash n' Wax": {"Sedan": 140, "SUV/Crossover": 150, "Truck": 180, "Large SUV/Minivan": 180},
+    "Wash n' Wax": {"Sedan": 100, "SUV/Crossover": 100, "Truck": 100, "Large SUV/Minivan": 100},
     "Interior Detail": {"Sedan": 189, "SUV/Crossover": 219, "Truck": 239, "Large SUV/Minivan": 269},
     "Full Detail": {"Sedan": 249, "SUV/Crossover": 279, "Truck": 299, "Large SUV/Minivan": 329},
     # Ceramic coatings, priced by size like everything else. Both the 3-Year

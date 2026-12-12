@@ -171,21 +171,21 @@ SERVICES = [
         "price_key": "Wash n' Wax",
         "image": "svc-wash",
         "image_alt": "Lincoln SUV in a foam pre-wash",
-        "short": "Hand wash, clay bar decontamination, and professional wax & sealant.",
+        "short": "Foam hand wash and a professional wax & sealant finish. $100 flat, any size.",
         "title": "Wash n' Wax — Mobile Exterior Detailing",
-        "meta": "Foam wash, clay bar decontamination and a protective wax finish, "
+        "meta": "Foam hand wash and a protective wax finish, $100 flat for any vehicle, "
                 "brought to your home or office in Northeast Ohio.",
-        "intro": "Our exterior-only service. A foam pre-soak and hand wash, clay "
-                 "bar decontamination to pull embedded grime off the paint, and a "
-                 "professional wax & sealant finish — wheels, tires and glass included.",
+        "intro": "Our exterior-only service, $100 flat for any vehicle. A foam "
+                 "pre-soak and hand wash, then a professional wax & sealant finish — "
+                 "wheels, tires and glass included. Add clay bar decontamination if "
+                 "the paint feels rough.",
         "included": [
             "Foam wash, rinse & hand dry",
-            "Clay bar decontamination",
             "Professional wax & sealant finish",
             "Tire shine & wheel clean",
             "Exterior window & trim wipe",
         ],
-        "addons": ["Headlight Restoration"],
+        "addons": ["Clay & Iron Decontamination", "Headlight Restoration"],
         "faqs": ["duration", "utilities", "weather", "advance"],
     },
     {
@@ -316,7 +316,7 @@ GRID_ORDER = [
 HOME_ROW = [
     ("ceramic-coating", "Professional 3–5 year coating, applied after full paint prep."),
     ("paint-correction", "One-step machine polish that removes swirls, scratches, and oxidation."),
-    ("wash-n-wax", "Hand wash and clay bar decontamination, finished with professional wax & sealant."),
+    ("wash-n-wax", "Foam hand wash finished with professional wax & sealant. $100 flat, any size."),
     ("full-detail", "A full deep clean, inside and out."),
 ]
 HOME_FEATURED = [

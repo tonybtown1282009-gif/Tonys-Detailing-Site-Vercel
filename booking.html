@@ -501,7 +501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <label for="service">Service <span class="req">*</span></label>
               <select id="service" name="service" required>
                 <option value="">Select a service&hellip;</option>
-                <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($140&ndash;$180)</option>
+                <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($100)</option>
                 <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($189&ndash;$269)</option>
                 <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$329)</option>
                 <optgroup label="Ceramic Coating">
@@ -562,7 +562,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <label for="service_2">Service</label>
                   <select id="service_2" name="service_2">
                     <option value="">Select a service&hellip;</option>
-                    <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($140&ndash;$180)</option>
+                    <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($100)</option>
                     <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($189&ndash;$269)</option>
                     <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$329)</option>
                     <optgroup label="Ceramic Coating">
@@ -679,7 +679,7 @@ const money = n => '$' + n.toLocaleString('en-US', {
   minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2
 });
 const PRICES = {
-  "Wash n' Wax": {"Sedan":140,"SUV/Crossover":150,"Truck":180,"Large SUV/Minivan":180},
+  "Wash n' Wax": {"Sedan":100,"SUV/Crossover":100,"Truck":100,"Large SUV/Minivan":100},
   "Interior Detail": {"Sedan":189,"SUV/Crossover":219,"Truck":239,"Large SUV/Minivan":269},
   "Full Detail":     {"Sedan":249,"SUV/Crossover":279,"Truck":299,"Large SUV/Minivan":329},
   "Ceramic Coating (3-Year)": {"Sedan":799.99,"SUV/Crossover":849.99,"Truck":1049.99,"Large SUV/Minivan":1049.99},

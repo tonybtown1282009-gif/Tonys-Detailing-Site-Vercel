@@ -125,7 +125,7 @@ def test_service_area_tiers(zip_code, tier):
 
 
 def test_old_service_name_still_prices():
-    assert appmod.vehicle_cost("Wash, Clay, Seal", "Sedan", [], []) == 140
+    assert appmod.vehicle_cost("Wash, Clay, Seal", "Sedan", [], []) == 100
 
 
 def test_template_pages_serve_with_quote_form(client):
