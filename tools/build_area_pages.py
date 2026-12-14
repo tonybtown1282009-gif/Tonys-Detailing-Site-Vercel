@@ -499,8 +499,8 @@ def body(town, pricing_rows):
             <th>Service</th>
             <th>Sedan</th>
             <th>SUV / Crossover</th>
-            <th>Lg. SUV / Truck</th>
-            <th>Minivan</th>
+            <th>Truck</th>
+            <th>Lg. SUV / Minivan</th>
           </tr>
         </thead>
         <tbody>

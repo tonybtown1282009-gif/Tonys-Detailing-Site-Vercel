@@ -125,7 +125,7 @@ def test_service_area_tiers(zip_code, tier):
 
 
 def test_old_service_name_still_prices():
-    assert appmod.vehicle_cost("Wash, Clay, Seal", "Sedan", [], []) == 140
+    assert appmod.vehicle_cost("Wash, Clay, Seal", "Sedan", [], []) == 100
 
 
 def test_template_pages_serve_with_quote_form(client):
@@ -153,7 +153,7 @@ def test_landing_pages_noindex_and_out_of_sitemap(client):
 def test_cards_show_server_prices(client):
     html = client.get("/").data.decode()
     assert "From $799.99" in html          # ceramic 3-Year sedan
-    assert "$249 – $299" in html           # full detail sedan → large SUV/truck
+    assert "$249 – $329" in html           # full detail sedan → large SUV/minivan
     assert "Quoted after inspection" in html  # paint correction
     assert "Premium Detail" not in html
 

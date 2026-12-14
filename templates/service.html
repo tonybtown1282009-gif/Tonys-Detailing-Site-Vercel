@@ -56,7 +56,7 @@
       <div class="card" style="margin-top:16px">
         <h3>Popular Add-Ons</h3>
         <ul class="addon-list">
-          {% for a in svc.addons %}<li><span><b>{{ a }}</b><small>{{ c.ADDON_COPY[a] }}</small></span><span class="p">{% if a == 'Clay & Iron Decontamination' %}+{{ money(CLAY_PRICES['Sedan']) }}–{{ money(CLAY_PRICES['Large SUV/Truck']) }}{% elif a == 'Odor Eliminator' %}+$40–$75{% else %}+{{ money(ADDON_PRICES[a]) }}{% endif %}</span></li>{% endfor %}
+          {% for a in svc.addons %}<li><span><b>{{ a }}</b><small>{{ c.ADDON_COPY[a] }}</small></span><span class="p">{% if a == 'Clay & Iron Decontamination' %}+{{ money(CLAY_PRICES['Sedan']) }}–{{ money(CLAY_PRICES['Truck']) }}{% elif a == 'Odor Eliminator' %}+$40–$75{% else %}+{{ money(ADDON_PRICES[a]) }}{% endif %}</span></li>{% endfor %}
         </ul>
       </div>
       {% endif %}
