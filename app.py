@@ -1290,7 +1290,8 @@ def llms_txt():
         "- Fluid Film Undercoating (rust protection, applied on a lift at the shop): quoted by vehicle size",
         f"- Add-ons: clay & iron decontamination {_money(CLAY_PRICES['Sedan'])}–{_money(CLAY_PRICES['Truck'])}, "
         f"leather conditioning {_money(ADDON_PRICES['Leather Conditioning'])}, odor treatment quoted by severity",
-        "- RV and boat detailing: quoted by size and condition",
+        "- Boat detailing (priced per foot, see /boat-detailing): Stage 1 Maintenance Wash from $250, Stage 2 Seasonal Wash & Seal from $400, Stage 3 Full Detail & 1-Step Polish from $750, Stage 4 Restoration + Ceramic from $1,400",
+        "- RV detailing: quoted by size and condition",
         "- Condition upcharges (heavy pet hair, stains, odor) are confirmed before work starts.",
         "",
         "## Service area",

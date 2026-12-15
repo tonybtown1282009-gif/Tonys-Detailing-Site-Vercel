@@ -137,7 +137,7 @@ def faq_groups(p):
              "Yes. Tony's Detailing has a 5.0-star rating on Google from local customers across "
              "Geauga, Lake and eastern Cuyahoga County."),
             ("Do you detail RVs and boats?",
-             "Yes. RV and boat detailing are quoted by size and condition."),
+             "Yes. Boats get four service stages priced per foot: Maintenance Wash from $250, Seasonal Wash & Seal from $400, Full Detail & 1-Step Polish from $750, and Restoration + Ceramic Coating from $1,400. RVs are quoted by size and condition."),
         ]),
     ]
 
