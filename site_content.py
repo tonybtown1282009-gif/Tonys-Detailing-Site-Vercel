@@ -367,7 +367,8 @@ ADDON_COPY = {
     "Headlight Restoration": "Removes yellowing & haze from foggy lenses",
     "Plastic UV Protectant & Conditioner": (
         "Restores faded, dried-out dash, door panels & trim with Koch Chemie "
-        "Top Star, leaving a clean matte finish and longer-lasting UV protection"
+        "Top Star, leaving a clean satin finish with longer-lasting UV protection "
+        "and an anti-static layer that helps keep dust from building up"
     ),
 }
 
