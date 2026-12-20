@@ -53,10 +53,11 @@
       <div class="card" id="add-ons">
         <h3>Add-Ons</h3>
         <ul class="addon-list">
-          <li><span><b>Leather Conditioning</b><small>{{ c.ADDON_COPY['Leather Conditioning'] }}</small></span><span class="p">+{{ money(ADDON_PRICES['Leather Conditioning']) }} flat</span></li>
+          <li><span><b>Leather Conditioning</b><small>{{ c.ADDON_COPY['Leather Conditioning'] }}</small></span><span class="p">{{ money(ADDON_PRICES['Leather Conditioning']) }}</span></li>
           <li><span><b>Clay &amp; Iron Decontamination</b><small>Sedan +{{ money(CLAY_PRICES['Sedan']) }} / SUV +{{ money(CLAY_PRICES['SUV/Crossover']) }} / Truck +{{ money(CLAY_PRICES['Truck']) }}</small></span><span class="p">+{{ money(CLAY_PRICES['Sedan']) }}–{{ money(CLAY_PRICES['Truck']) }}</span></li>
           <li><span><b>Odor Eliminator</b><small>{{ c.ADDON_COPY['Odor Eliminator'] }}</small></span><span class="p">+$40–$75</span></li>
-          <li><span><b>Headlight Restoration</b><small>Flat rate, any vehicle</small></span><span class="p">{{ money(ADDON_PRICES['Headlight Restoration']) }} flat</span></li>
+          <li><span><b>Headlight Restoration</b><small>{{ c.ADDON_COPY['Headlight Restoration'] }}</small></span><span class="p">Starting at {{ money(ADDON_PRICES['Headlight Restoration']) }}</span></li>
+          <li><span><b>Plastic UV Protectant &amp; Conditioner</b><small>{{ c.ADDON_COPY['Plastic UV Protectant & Conditioner'] }}</small></span><span class="p">+{{ money(ADDON_PRICES['Plastic UV Protectant & Conditioner']) }}</span></li>
         </ul>
       </div>
       <div class="card">
