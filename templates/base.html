@@ -39,12 +39,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/Montserrat-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/site.css?v=3">
+<link rel="stylesheet" href="/static/site.css?v=4">
 {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5PW7BVG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+
+<div id="promo-bar" class="promo-bar" hidden><a href="/ceramic-coating"><span class="pb-full">Now </span>thru Dec 31<span class="pb-full"> at 11:59 PM</span> &middot; <b>$100 off</b> ceramic coating &rarr;</a></div>
+<script>if(Date.now()<Date.UTC(2027,0,1,4,59))document.getElementById("promo-bar").hidden=false;</script>
 <header class="nav" id="nav">
   <div class="nav-in">
     <a href="/" class="brand" aria-label="Tony's Detailing — home">

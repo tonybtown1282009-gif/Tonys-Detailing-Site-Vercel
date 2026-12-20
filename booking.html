@@ -38,7 +38,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/lucide-1.23.0.min.js" defer></script>
 <script>function tdIcons(){if(window.lucide){lucide.createIcons();}else{document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});}}</script>
-<script>try{if(localStorage.getItem('td_promo15_dismissed')==='1')document.documentElement.classList.add('promo-off');}catch(e){}</script>
+<script>try{if(Date.now()>Date.UTC(2027,0,1,4,59)||localStorage.getItem('td_promo_cer100_dismissed')==='1')document.documentElement.classList.add('promo-off');}catch(e){}</script>
 <style>
 /* ─────────────── FONTS ─────────────── */
 @font-face{font-family:'Inter';src:url('fonts/Inter-Regular.woff2') format('woff2'),url('fonts/Inter-Regular.ttf') format('truetype');font-weight:400;font-display:swap;}
@@ -386,6 +386,8 @@ footer{padding:36px 0 28px;background:var(--bg);border-top:1px solid var(--line)
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5PW7BVG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="promo" role="region" aria-label="Current offer"><a class="promo-link" href="/ceramic-coating"><span class="label-full">Now </span>thru Dec 31<span class="label-full"> at 11:59 PM</span> &middot; <span class="promo-em">$100 off</span>&nbsp;ceramic coating <span class="arr" aria-hidden="true">&rarr;</span></a><button id="promo-close" type="button" aria-label="Dismiss offer">&times;</button></div>
+
 
 <!-- NAV -->
 <nav id="nav">
@@ -502,7 +504,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <select id="service" name="service" required>
                 <option value="">Select a service&hellip;</option>
                 <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($100)</option>
-                <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($189&ndash;$269)</option>
+                <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($199&ndash;$279)</option>
                 <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$329)</option>
                 <optgroup label="Ceramic Coating">
                   <option value="Ceramic Coating (3-Year)" data-service="Ceramic Coating (3-Year)">Ceramic Coating (3-Year) ($799.99&ndash;$1,049.99)</option>
@@ -563,7 +565,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <select id="service_2" name="service_2">
                     <option value="">Select a service&hellip;</option>
                     <option value="Wash n' Wax" data-service="Wash n' Wax">Wash n' Wax ($100)</option>
-                    <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($189&ndash;$269)</option>
+                    <option value="Interior Detail" data-service="Interior Detail">Interior Detail ($199&ndash;$279)</option>
                     <option value="Full Detail" data-service="Full Detail">Full Detail ($249&ndash;$329)</option>
                     <optgroup label="Ceramic Coating">
                       <option value="Ceramic Coating (3-Year)" data-service="Ceramic Coating (3-Year)">Ceramic Coating (3-Year) ($799.99&ndash;$1,049.99)</option>
@@ -667,7 +669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (!close) return;
   close.addEventListener('click', () => {
     document.documentElement.classList.add('promo-off');
-    try { localStorage.setItem('td_promo15_dismissed', '1'); } catch (e) {}
+    try { localStorage.setItem('td_promo_cer100_dismissed', '1'); } catch (e) {}
   });
 })();
 
@@ -680,7 +682,7 @@ const money = n => '$' + n.toLocaleString('en-US', {
 });
 const PRICES = {
   "Wash n' Wax": {"Sedan":100,"SUV/Crossover":100,"Truck":100,"Large SUV/Minivan":100},
-  "Interior Detail": {"Sedan":189,"SUV/Crossover":219,"Truck":239,"Large SUV/Minivan":269},
+  "Interior Detail": {"Sedan":199,"SUV/Crossover":229,"Truck":249,"Large SUV/Minivan":279},
   "Full Detail":     {"Sedan":249,"SUV/Crossover":279,"Truck":299,"Large SUV/Minivan":329},
   "Ceramic Coating (3-Year)": {"Sedan":799.99,"SUV/Crossover":849.99,"Truck":1049.99,"Large SUV/Minivan":1049.99},
   "Ceramic Coating (Elite 5-Year)": {"Sedan":1099.99,"SUV/Crossover":1149.99,"Truck":1349.99,"Large SUV/Minivan":1349.99},
