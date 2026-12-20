@@ -81,7 +81,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <script src="/assets/lucide-1.23.0.min.js" defer></script>
 <script>function tdIcons(){if(window.lucide){lucide.createIcons();}else{document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});}}</script>
-<script>try{if(localStorage.getItem('td_promo15_dismissed')==='1')document.documentElement.classList.add('promo-off');}catch(e){}</script>
+<script>try{if(Date.now()>Date.UTC(2027,0,1,4,59)||localStorage.getItem('td_promo_cer100_dismissed')==='1')document.documentElement.classList.add('promo-off');}catch(e){}</script>
 <!-- The shell styles live in an external sheet rather than inline (six pages
      shared one copy), so the fonts it declares are two hops from the HTML.
      Preload the faces used above the fold so they start downloading with the
@@ -100,6 +100,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5PW7BVG"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="promo" role="region" aria-label="Current offer"><a class="promo-link" href="/ceramic-coating"><span class="label-full">Now </span>thru Dec 31<span class="label-full"> at 11:59 PM</span> &middot; <span class="promo-em">$100 off</span>&nbsp;ceramic coating <span class="arr" aria-hidden="true">&rarr;</span></a><button id="promo-close" type="button" aria-label="Dismiss offer">&times;</button></div>
+
 <!-- ─────────────── NAV ─────────────── -->
 <nav id="nav">
   <a href="/" class="brand" aria-label="Tony's Detailing — home">
@@ -333,7 +335,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (!close) return;
   close.addEventListener('click', () => {
     document.documentElement.classList.add('promo-off');
-    try { localStorage.setItem('td_promo15_dismissed', '1'); } catch (e) {}
+    try { localStorage.setItem('td_promo_cer100_dismissed', '1'); } catch (e) {}
   });
 })();
 

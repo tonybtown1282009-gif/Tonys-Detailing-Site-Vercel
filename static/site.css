@@ -481,3 +481,10 @@ body.menu-open{overflow:hidden;}
   .feat.flip .feat-copy{order:0;}
   .feat-img{order:-1;max-height:none;}
 }
+
+/* Promo bar */
+.promo-bar{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;background:linear-gradient(90deg,#152c47,#1e3a5f 45%,#2d5590);text-align:center;}
+.promo-bar[hidden]{display:none;}
+.promo-bar a{color:#fff;font:700 12px/1.3 var(--ff-h);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;}
+.promo-bar b{color:#ffe1a3;}
+@media (max-width:560px){.promo-bar .pb-full{display:none;}}
