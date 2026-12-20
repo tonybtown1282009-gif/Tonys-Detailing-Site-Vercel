@@ -139,5 +139,4 @@ def test_old_faq_html_redirects(client):
 def test_prices_updated_date_is_published(client):
     sm = client.get("/sitemap.xml").data.decode()
     assert f"<lastmod>{appmod.PRICES_UPDATED}</lastmod>" in sm
-    assert appmod.PRICES_UPDATED_LABEL in client.get("/services").data.decode()
     assert appmod.PRICES_UPDATED in client.get("/llms.txt").data.decode()

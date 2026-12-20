@@ -17,7 +17,7 @@
 
 <section class="sec sec-alt" id="pricing">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Transparent Pricing</span><h2>Pricing &amp; Upcharges</h2><p>Current prices — <time datetime="{{ PRICES_UPDATED }}">updated {{ PRICES_UPDATED_LABEL }}</time>.</p></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Transparent Pricing</span><h2>Pricing &amp; Upcharges</h2></div></div>
     <div class="tbl-title"><h3>Base Pricing by Vehicle Size</h3><span>USD</span></div>
     <div class="tbl-wrap">
       <table class="ptbl">
@@ -41,17 +41,22 @@
         </tbody>
       </table>
     </div>
+    <div class="card" id="coating-add-ons" style="margin-top:16px">
+      <h3>Coating Add-Ons</h3>
+      <ul class="addon-list">
+        <li><span><b>Wheel Face &amp; Trim Coating</b><small>3-Year {{ money(ADDON_PRICES['Wheel Face Coating (3-Year)']) }} / 5-Year {{ money(ADDON_PRICES['Wheel Face Coating (5-Year)']) }}</small></span><span class="p">+{{ money(ADDON_PRICES['Wheel Face Coating (3-Year)']) }}–{{ money(ADDON_PRICES['Wheel Face Coating (5-Year)']) }}</span></li>
+        <li><span><b>Glass Coating</b><small>Windshield durability varies due to wiper wear; rating applies to side and rear glass.</small></span><span class="p">+{{ money(ADDON_PRICES['Glass & Trim Coating (3-Year)']) }}–{{ money(ADDON_PRICES['Glass & Trim Coating (5-Year)']) }}</span></li>
+      </ul>
+    </div>
 
     <div class="two" style="margin-top:32px">
-      <div class="card">
+      <div class="card" id="add-ons">
         <h3>Add-Ons</h3>
         <ul class="addon-list">
           <li><span><b>Leather Conditioning</b><small>{{ c.ADDON_COPY['Leather Conditioning'] }}</small></span><span class="p">+{{ money(ADDON_PRICES['Leather Conditioning']) }} flat</span></li>
           <li><span><b>Clay &amp; Iron Decontamination</b><small>Sedan +{{ money(CLAY_PRICES['Sedan']) }} / SUV +{{ money(CLAY_PRICES['SUV/Crossover']) }} / Truck +{{ money(CLAY_PRICES['Truck']) }}</small></span><span class="p">+{{ money(CLAY_PRICES['Sedan']) }}–{{ money(CLAY_PRICES['Truck']) }}</span></li>
           <li><span><b>Odor Eliminator</b><small>{{ c.ADDON_COPY['Odor Eliminator'] }}</small></span><span class="p">+$40–$75</span></li>
           <li><span><b>Headlight Restoration</b><small>Flat rate, any vehicle</small></span><span class="p">{{ money(ADDON_PRICES['Headlight Restoration']) }} flat</span></li>
-          <li><span><b>Wheel Face Coating</b><small>3-Year {{ money(ADDON_PRICES['Wheel Face Coating (3-Year)']) }} / 5-Year {{ money(ADDON_PRICES['Wheel Face Coating (5-Year)']) }}</small></span><span class="p">+{{ money(ADDON_PRICES['Wheel Face Coating (3-Year)']) }}–{{ money(ADDON_PRICES['Wheel Face Coating (5-Year)']) }}</span></li>
-          <li><span><b>Glass &amp; Trim Coating</b><small>Windshield durability varies due to wiper wear; rating applies to side and rear glass.</small></span><span class="p">+{{ money(ADDON_PRICES['Glass & Trim Coating (3-Year)']) }}–{{ money(ADDON_PRICES['Glass & Trim Coating (5-Year)']) }}</span></li>
         </ul>
       </div>
       <div class="card">
