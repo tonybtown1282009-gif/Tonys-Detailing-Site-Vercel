@@ -131,7 +131,8 @@ CLAY_PRICES = {"Sedan": 60, "SUV/Crossover": 70, "Truck": 80, "Large SUV/Minivan
 ADDON_PRICES = {
     "Leather Conditioning": 40,
     "Odor Eliminator": 50,  # mid-point of the advertised $40–$75 range
-    "Headlight Restoration": 100,  # flat rate, any vehicle size
+    "Headlight Restoration": 100,  # starting price, any vehicle size
+    "Plastic UV Protectant & Conditioner": 60,
     # Ceramic coating add-ons, flat rate by coating durability.
     "Wheel Face Coating (3-Year)": 250,
     "Wheel Face Coating (5-Year)": 300,

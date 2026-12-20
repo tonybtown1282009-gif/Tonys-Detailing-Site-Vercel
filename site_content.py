@@ -365,6 +365,10 @@ ADDON_COPY = {
     "Clay & Iron Decontamination": "Iron & fallout removal",
     "Odor Eliminator": "Targeted treatment for smoke, pet & musty odors",
     "Headlight Restoration": "Removes yellowing & haze from foggy lenses",
+    "Plastic UV Protectant & Conditioner": (
+        "Restores faded, dried-out dash, door panels & trim with Koch Chemie "
+        "Top Star, leaving a clean matte finish and longer-lasting UV protection"
+    ),
 }
 
 WHY_US = [
