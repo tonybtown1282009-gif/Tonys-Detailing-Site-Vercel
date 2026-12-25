@@ -33,6 +33,10 @@ _CERAMIC = [
     "Free follow-up wash one week later",
 ]
 _INTERIOR_EXTRA = "Heavy pet hair, deep staining, smoke or strong odors (extra charge, confirmed on arrival)"
+_INTERIOR_NOT = [
+    "Cleaning, fastening or installing child car seats",
+    "Hidden compartments, or any compartment with things left in it",
+]
 _CERAMIC_NOT = [
     "Multi-stage paint correction or deep scratch removal",
     "Wheel face and glass coating (add-ons below)",
@@ -49,6 +53,7 @@ SERVICES = {
         + ["Wax protection coat", "Walk-around with you when we finish"],
         "not_included": [
             _INTERIOR_EXTRA,
+            *_INTERIOR_NOT,
             "Clay and iron decontamination (add-on)",
             "Paint correction or scratch removal",
             "Engine bay cleaning",
@@ -61,6 +66,7 @@ SERVICES = {
         "included": _INTERIOR,
         "not_included": [
             _INTERIOR_EXTRA,
+            *_INTERIOR_NOT,
             "Any exterior washing or wax",
             "Repairs to rips, burns or worn material",
         ],
@@ -123,6 +129,7 @@ SERVICES = {
         "not_included": [
             "Extraction or stain treatment",
             "Pet hair removal or odor treatment",
+            *_INTERIOR_NOT,
             "Clay bar",
             "Anything needing deeper work is quoted as its own detail",
         ],
@@ -220,6 +227,13 @@ TERMS = [
      "If you paid a deposit and we arrive to find mold, bodily fluids or another hazard you "
      "didn't tell us about, and it isn't something we can take care of, we may keep the deposit "
      "and leave without doing the job."),
+    ("Empty your vehicle first",
+     "Please take everything out of the vehicle before your appointment, including the glove box, "
+     "console, door pockets, trunk and any hidden compartments. For safety reasons, we won't open "
+     "hidden compartments, and we won't clean out any compartment that still has things in it."),
+    ("Child car seats",
+     "Please take car seats out before we start. Cleaning them is not included, and because of "
+     "liability we won't fasten, install or adjust them. Putting them back in safely is up to you."),
     ("Staying clear of the work area",
      "Once we start, we ask that you, your family and pets stay away from the vehicle until "
      "we're done. We use chemicals, power tools and other equipment that can hurt someone "
