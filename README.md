@@ -67,6 +67,13 @@ access: Anyone). Put the web-app URL in `SHEETS_WEBHOOK_URL`.
 ```js
 function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var a = JSON.parse(e.postData.contents);
+  if (a.tab === 'Appointments') {   // signed forms from /appointment
+    var t = ss.getSheetByName(a.tab) || ss.insertSheet(a.tab);
+    if (t.getLastRow() === 0) t.appendRow(a.row.map(function (c) { return c[0]; }));
+    t.appendRow(a.row.map(function (c) { return c[1]; }));
+    return ContentService.createTextOutput('ok:Appointments');
+  }
   var sheet = ss.getSheetByName('Quotes') || ss.insertSheet('Quotes');
   var d = JSON.parse(e.postData.contents);
   var cols = ['created','first_name','last_name','phone','email','vehicle_year',
@@ -78,6 +85,16 @@ function doPost(e) {
   return ContentService.createTextOutput('ok');
 }
 ```
+
+**Appointment form (unlisted):** `/appointment` is the form Tony texts to a
+customer after confirming a job. Nothing links to it, it is noindex, and it
+loads no ad or analytics tags. Packages, questions and terms are in
+`appointment.py`. Preselect with `?service=full-detail&size=suv` (service slugs
+are the keys of `SERVICES`; sizes are `sedan`, `suv`, `truck`, `large`).
+Signed forms are emailed with photos attached and added to the sheet's
+`Appointments` tab. If the script above was deployed before this form existed,
+paste it again and use Deploy → Manage deployments → Edit → New version, which
+keeps the same URL.
 
 Service-area flags come from `static/data/service-zips.json` (straight-line
 miles from Chardon; rebuild with `python tools/build_service_zips.py`).

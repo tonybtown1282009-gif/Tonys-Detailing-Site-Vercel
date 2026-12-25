@@ -12,6 +12,7 @@ Brand: Tony's Detailing | (216) 903-4783 | tonysdetailing.net@gmail.com
 import os
 import sqlite3
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from flask import (
     Flask,
@@ -25,6 +26,7 @@ from flask import (
     send_from_directory,
 )
 
+import appointment
 import site_content
 import areas
 import knowledge
@@ -956,6 +958,172 @@ def quote():
 
 
 # ──────────────────────────────────────────────────────────────────────────
+#  Appointment form (unlisted)
+#  Tony texts /appointment to a customer once the job is confirmed. Content,
+#  questions and terms live in appointment.py. Submissions go to the shop
+#  inbox (with photos attached) and the "Appointments" tab of the Google Sheet.
+# ──────────────────────────────────────────────────────────────────────────
+APPOINTMENT_URL = "/appointment"
+
+
+def appointment_addon_price(key, size=None):
+    """Display price for an add-on. Clay depends on size, so may be a range."""
+    addon = appointment.ADDONS[key]
+    if "text" in addon:
+        return addon["text"]
+    if addon["price"] == "clay":
+        if size:
+            return _money(CLAY_PRICES[size])
+        return f"{_money(min(CLAY_PRICES.values()))}–{_money(max(CLAY_PRICES.values()))}"
+    return ("from " if addon.get("from") else "") + _money(ADDON_PRICES[addon["price"]])
+
+
+def appointment_rows(rec):
+    """The signed form as ordered (label, value) pairs, for email and sheet."""
+    return [
+        ("Submitted", rec["created"]),
+        ("Appointment date", rec["date"]),
+        ("Package", rec["service"]),
+        ("Add-ons", ", ".join(
+            f"{appointment.ADDONS[a]['name']} ({appointment_addon_price(a, rec['size'])})"
+            for a in rec["addon_keys"])),
+        ("Name", rec["name"]),
+        ("Phone", _fmt_phone(rec["phone"])),
+        ("Email", rec["email"]),
+        ("Vehicle", rec["vehicle"]),
+        ("Size", rec["size"]),
+        ("Where", rec["place"]),
+        ("Address", rec["address"]),
+        ("Parking", rec["parking"]),
+        ("Water", rec["water"]),
+        ("Power", rec["power"]),
+        ("Access notes", rec["access"]),
+        ("Hazards", ", ".join(rec["hazards"])),
+        ("Hazard details", rec["hazard_notes"]),
+        ("Interior", ", ".join(rec["interior_condition"])),
+        ("Exterior", ", ".join(rec["exterior_condition"])),
+        ("Paint history", ", ".join(rec["paint_history"])),
+        ("Underbody", ", ".join(rec["under_condition"])),
+        ("Notes", rec["notes"]),
+        ("Photos", str(len(rec["photos"]))),
+        ("Signed by", rec["signature"]),
+        ("Terms version", rec["terms_version"]),
+    ]
+
+
+def send_appointment_email(rec):
+    """Email the signed form and photos to the shop. True only if accepted."""
+    if not RESEND_API_KEY:
+        app.logger.warning("RESEND_API_KEY not set — appointment email skipped.")
+        return False
+    try:
+        from html import escape
+        import resend
+
+        resend.api_key = RESEND_API_KEY
+        flagged = rec["hazards"] != [appointment.HAZARD_NONE]
+        rows = "".join(
+            "<tr><td style='padding:7px 14px;color:#777;font-size:13px;border-bottom:1px solid #eee;"
+            f"vertical-align:top;white-space:nowrap;'>{escape(k)}</td><td style='padding:7px 14px;"
+            "color:#0a0a0a;font-size:14px;border-bottom:1px solid #eee;font-weight:600;'>"
+            f"{escape(v)}</td></tr>"
+            for k, v in appointment_rows(rec) if v
+        )
+        terms = "".join(f"<p><b>{escape(t)}.</b> {escape(b)}</p>" for t, b in appointment.TERMS)
+        warn = (
+            "<p style='background:#fdecea;color:#8a1c12;padding:12px 14px;margin:0;font-weight:700;'>"
+            f"Hazard reported: {escape(', '.join(rec['hazards']))}</p>" if flagged else ""
+        )
+        payload = {
+            "from": RESEND_FROM,
+            "to": [SHOP_EMAIL],
+            "subject": (("HAZARD · " if flagged else "") +
+                        f"Appointment form — {rec['name']} · {rec['service']} · {rec['date']}")[:180],
+            "html": (
+                "<div style='font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;'>"
+                "<h1 style='background:#1e3a5f;color:#fff;font-size:20px;margin:0;padding:20px 24px;'>"
+                f"Appointment form signed</h1>{warn}"
+                f"<table style='width:100%;border-collapse:collapse;'>{rows}</table>"
+                f"<div style='color:#555;font-size:12px;padding:14px;'><p>Terms agreed to:</p>{terms}</div></div>"
+            ),
+        }
+        if rec["email"]:
+            payload["reply_to"] = rec["email"]
+        if rec["photos"]:
+            payload["attachments"] = [
+                {"filename": f"photo-{i}.jpg", "content": data}
+                for i, data in enumerate(rec["photos"], 1)
+            ]
+        resend.Emails.send(payload)
+        return True
+    except Exception as exc:  # noqa: BLE001
+        app.logger.error("Appointment email failed: %s", exc)
+        return False
+
+
+def send_appointment_to_sheet(rec):
+    """Append the form to the sheet's "Appointments" tab.
+
+    Only a reply of "ok:Appointments" counts. The older script in some
+    deployments answers "ok" after writing a broken row to the Quotes tab.
+    """
+    if not SHEETS_WEBHOOK_URL:
+        return False
+    # A leading = + - @ would run as a formula in the sheet.
+    row = [[k, "'" + v if v[:1] in "=+-@" and v else v] for k, v in appointment_rows(rec)]
+    try:
+        req = _urlreq.Request(
+            SHEETS_WEBHOOK_URL,
+            data=_json.dumps({"tab": "Appointments", "row": row}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with _urlreq.urlopen(req, timeout=8) as res:
+            if res.read(200).decode("utf-8", "replace").strip() == "ok:Appointments":
+                return True
+        app.logger.error("Appointment sheet: script needs updating (see README).")
+    except Exception as exc:  # noqa: BLE001
+        app.logger.error("Appointment sheet failed: %s", exc)
+    return False
+
+
+@app.route(APPOINTMENT_URL)
+def appointment_page():
+    """?service=full-detail&size=suv preselects the package and size."""
+    return render_template(
+        "appointment.html",
+        path=APPOINTMENT_URL,
+        noindex=True,
+        private=True,
+        ap=appointment,
+        addon_price=appointment_addon_price,
+        pre_service=request.args.get("service", ""),
+        pre_size=appointment.SIZE_SLUGS.get(request.args.get("size", ""), ""),
+    )
+
+
+@app.route("/api/appointment", methods=["POST"])
+def appointment_submit():
+    # Photos arrive as base64 text fields; Werkzeug's default cap is 500 kB.
+    request.max_form_memory_size = 5_000_000
+    form = request.form
+    if (form.get("website") or "").strip():  # honeypot
+        return jsonify({"ok": True})
+    rec, errors = appointment.parse(form, VEHICLE_TYPES)
+    if errors:
+        return jsonify({"ok": False, "errors": errors}), 400
+    rec["created"] = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %I:%M %p")
+
+    emailed = send_appointment_email(rec)
+    sheeted = send_appointment_to_sheet(rec)
+    if not (emailed or sheeted):
+        # Never show "received" for a signed form nobody got.
+        return jsonify({"ok": False, "error": "delivery"}), 503
+    # Photos only travel by email, so say so if that half failed.
+    return jsonify({"ok": True, "photos_lost": bool(rec["photos"]) and not emailed})
+
+
+# ──────────────────────────────────────────────────────────────────────────
 #  Routes — static frontend
 # ──────────────────────────────────────────────────────────────────────────
 # Clean URLs of every public page, in sitemap order. The booking backend and
@@ -1409,6 +1577,9 @@ def set_headers(response):
             response.headers["Cache-Control"] = "no-store"
         else:
             response.headers["Cache-Control"] = "no-cache"
+
+    if path == APPOINTMENT_URL:
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
 
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "SAMEORIGIN"

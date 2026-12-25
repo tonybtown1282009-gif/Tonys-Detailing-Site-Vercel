@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% import '_macros.html' as m with context %}
+{% block title %}Appointment Form | Tony's Detailing{% endblock %}
+{% block description %}Details and agreement for your confirmed appointment with Tony's Detailing.{% endblock %}
+{% block navlinks %}{% endblock %}
+{% block burger %}{% endblock %}
+{% block mnav %}{% endblock %}
+{% block mcta %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/appointment.css?v=1">{% endblock %}
+
+{% macro many(name, options, type='checkbox') %}<div class="opts">{% for v in options %}{{ m.opt(name, v, type) }}{% endfor %}</div>{% endmacro %}
+
+{% block content %}
+<section class="sec quote-sec af-sec">
+  <div class="af-wrap">
+    <h1>Your Appointment Form</h1>
+    <p class="af-lede">Please fill this out before your appointment. It takes about three minutes. Use one form per vehicle.</p>
+
+    <div class="qf" id="af">
+      <div class="qf-progress">
+        <div class="qf-progress-top"><b data-title-el>Package</b><span>Step <span data-num>1</span> of 5</span></div>
+        <div class="qf-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <form action="/api/appointment" method="post" novalidate>
+        <div class="qf-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <fieldset class="qf-step active" data-title="Package">
+          <legend tabindex="-1">Your Package</legend>
+          <p class="qf-hint">Pick the one you booked. The rest of the form changes to match.</p>
+          <div class="grp" data-need="service">
+            <div class="svc-opts">
+              {% for slug, s in ap.SERVICES.items() %}
+              <label class="opt"><input type="radio" name="service" value="{{ slug }}"{% if slug == pre_service %} checked{% endif %}><span>{{ icon(s.icon) }}<em>{{ s.name }}</em></span></label>
+              {% endfor %}
+            </div>
+            <span class="grp-err">Please choose your package.</span>
+          </div>
+          {% for slug, s in ap.SERVICES.items() %}
+          <div class="af-scope" data-for="{{ slug }}" hidden>
+            <div>
+              <h3>Included</h3>
+              <ul class="yes">{% for i in s.included %}<li>{{ icon('check') }}<span>{{ i }}</span></li>{% endfor %}</ul>
+            </div>
+            <div>
+              <h3>Not included</h3>
+              <ul class="no">{% for i in s.not_included %}<li>{{ icon('x') }}<span>{{ i }}</span></li>{% endfor %}</ul>
+            </div>
+          </div>
+          {% endfor %}
+          <div class="grp" data-addons hidden>
+            <span class="qf-q">Want to add anything? <small>Optional. Tony will confirm the total with you.</small></span>
+            <div class="svc-opts">
+              {% for key, a in ap.ADDONS.items() %}
+              <label class="opt" data-addon="{{ key }}" hidden><input type="checkbox" name="addons" value="{{ key }}"><span><em>{{ a.name }} <b{% if key == 'clay' %} data-clay{% endif %}>{{ addon_price(key) }}</b><small>{{ a.note }}</small></em></span></label>
+              {% endfor %}
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="qf-step" data-title="You & Your Vehicle">
+          <legend tabindex="-1">You &amp; Your Vehicle</legend>
+          <div class="qf-grid af-top">
+            <div class="fld"><label for="a-name">Full name</label><input id="a-name" name="name" autocomplete="name" maxlength="100" required><span class="fld-err">Please enter your name.</span></div>
+            <div class="fld"><label for="a-phone">Phone number</label><input id="a-phone" name="phone" type="tel" autocomplete="tel-national" required><span class="fld-err">Please enter a 10-digit phone number.</span></div>
+            <div class="fld"><label for="a-email">Email <span class="opt-tag">(optional)</span></label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120"><span class="fld-err">Please enter a valid email address.</span></div>
+            <div class="fld"><label for="a-date">Appointment date</label><input id="a-date" name="date" type="date" required><span class="fld-err">Please enter your appointment date.</span></div>
+            <div class="fld full"><label for="a-vehicle">Year, make, model and color</label><input id="a-vehicle" name="vehicle" placeholder="2021 Honda CR-V, gray" maxlength="120" required><span class="fld-err">Please enter your vehicle.</span></div>
+          </div>
+          <div class="grp" data-need="size">
+            <span class="qf-q">Vehicle size</span>
+            <div class="opts">{% for v in VEHICLE_TYPES %}<label class="opt"><input type="radio" name="size" value="{{ v }}"{% if v == pre_size %} checked{% endif %}><span>{{ v.replace('/', ' / ') }}</span></label>{% endfor %}</div>
+            <span class="grp-err">Please choose a size.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="qf-step" data-title="Location">
+          <legend tabindex="-1">Where's The Job?</legend>
+          <div data-place-pick>
+            <div class="grp" data-need="place">
+              {{ many('place', ap.PLACES, 'radio') }}
+              <span class="grp-err">Please choose where the job is.</span>
+            </div>
+          </div>
+          <p class="af-note" data-shop hidden>This one is done at our shop. Tony will text you the address and drop-off time. Please take out anything valuable before you drop off.</p>
+          <div data-mobile hidden>
+            <div class="fld"><label for="a-address">Address</label><input id="a-address" name="address" autocomplete="street-address" placeholder="Street, city, ZIP" maxlength="200" required><span class="fld-err">Please enter the address.</span></div>
+            <div class="grp"><span class="qf-q">Where will the vehicle be?</span>{{ many('parking', ap.PARKING, 'radio') }}</div>
+            <div class="grp"><span class="qf-q">Is there an outdoor water spigot we can use?</span>{{ many('water', ap.YES_NO, 'radio') }}</div>
+            <div class="grp"><span class="qf-q">Is there a power outlet we can reach?</span>{{ many('power', ap.YES_NO, 'radio') }}</div>
+            <div class="fld grp"><label for="a-access">Gate code, keys or parking notes <span class="opt-tag">(optional)</span></label><textarea id="a-access" name="access" maxlength="500"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="qf-step" data-title="Condition">
+          <legend tabindex="-1">Vehicle Condition</legend>
+          <p class="qf-hint">Being upfront here means the right supplies and fewer surprises on price.</p>
+          <div class="grp" data-need="hazards">
+            <span class="qf-q">Are any of these in the vehicle, even a little? <small>We need this for every job, for our crew's safety. Select all that apply.</small></span>
+            {{ many('hazards', ap.HAZARDS) }}
+            <span class="grp-err">Please choose at least one.</span>
+          </div>
+          <div class="fld grp" data-hazard-notes hidden><label for="a-hz">Where is it, and how much?</label><textarea id="a-hz" name="hazard_notes" maxlength="800"></textarea></div>
+          {% for key, q in ap.QUESTIONS.items() %}
+          <div class="grp" data-ask="{{ key }}" hidden><span class="qf-q">{{ q[1] }} <small>Select all that apply.</small></span>{{ many(q[0], q[2]) }}</div>
+          {% endfor %}
+          <div class="grp">
+            <span class="qf-q">Photos <small>Optional, up to {{ ap.MAX_PHOTOS }}. Show us any problem spots.</small></span>
+            <label class="btn btn-ghost af-add">{{ icon('camera') }} Add photos<input type="file" accept="image/*" multiple data-photos data-max="{{ ap.MAX_PHOTOS }}"></label>
+            <p class="af-photo-msg" role="status" data-photo-msg></p>
+            <div class="af-thumbs" data-thumbs></div>
+          </div>
+          <div class="fld grp"><label for="a-notes">Anything else? <span class="opt-tag">(optional)</span></label><textarea id="a-notes" name="notes" maxlength="1500"></textarea></div>
+        </fieldset>
+
+        <fieldset class="qf-step" data-title="Agreement">
+          <legend tabindex="-1">Service Agreement</legend>
+          <p class="qf-hint">Please read these before you sign.</p>
+          <div class="af-terms">
+            {% for title, body in ap.TERMS %}<div><h3>{{ title }}</h3><p>{{ body }}</p></div>{% endfor %}
+          </div>
+          <div class="grp" data-need="agree">
+            <label class="af-agree"><input type="checkbox" name="agree" value="yes"><span>I've read and agree to these terms, I understand what my package does and doesn't include, and my answers are accurate.</span></label>
+            <span class="grp-err">Please agree to the terms to continue.</span>
+          </div>
+          <div class="fld grp"><label for="a-sign">Type your full name to sign</label><input id="a-sign" name="signature" autocomplete="off" maxlength="100" required><span class="fld-err">Please type your full name.</span></div>
+        </fieldset>
+
+        <p class="af-err" role="alert" data-form-err hidden></p>
+        <div class="qf-nav">
+          <button type="button" class="btn-back" data-back hidden>{{ icon('chevron-left') }} Back</button>
+          <button type="button" class="btn btn-primary btn-lg" data-next>Continue {{ icon('arrow-right') }}</button>
+          <button type="submit" class="btn btn-primary btn-lg" data-submit hidden>Sign and Send</button>
+        </div>
+      </form>
+
+      <div class="qf-done" role="status">
+        <div class="badge-ok">{{ icon('check') }}</div>
+        <h2>You're All Set</h2>
+        <p>Tony has your form. See you at your appointment.</p>
+        <p data-photos-lost hidden>Your photos didn't come through, so please text them to us.</p>
+        <p>Need to change something? Call or text <a href="tel:{{ c.PHONE_TEL }}">{{ c.PHONE_DISPLAY }}</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="af-data">{{ {'services': ap.SERVICES, 'clay': CLAY_PRICES, 'none': ap.HAZARD_NONE}|tojson }}</script>
+<script src="/static/appointment.js?v=1" defer></script>
+{% endblock %}
